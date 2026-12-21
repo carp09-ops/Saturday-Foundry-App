@@ -106,3 +106,15 @@ body{background:var(--canvas)}header.review{height:62px;padding:10px 22px;positi
 .watch-twitch-small{background:var(--graphite);color:#fff;border-radius:12px;padding:28px 20px;margin:6px 0 20px;text-align:center}
 .watch-twitch-small strong{display:block;margin-top:10px;font-size:20px}
 .watch-twitch-small p{margin:10px auto 0;max-width:280px}
+
+/* Trophy Room collection tabs (ported from the 10.1.69 index.html hotfix so source and build agree) */
+.foundry-trophy-tabs{display:flex;gap:8px;overflow-x:auto;padding:8px 0 14px;scrollbar-width:thin}
+.foundry-trophy-tabs button{flex:1 0 auto;min-height:46px;border:1px solid #555b65;border-radius:9px;background:#20242c;color:#f5f5f5;padding:10px 14px;font-weight:700;cursor:pointer}
+.foundry-trophy-tabs button.active{background:#8e1826;border-color:#c83747;color:#fff}
+.foundry-trophy-tabs button span{margin-left:8px;opacity:.8;font-size:.85em}
+.foundry-trophy-count{color:#aeb4bf;font-size:.85rem;margin:10px 0}
+.foundry-award-group{border:1px solid #414651;border-radius:10px;margin:10px 0;background:#20242c}
+.foundry-award-group summary{cursor:pointer;padding:16px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.foundry-award-group summary small{color:#bfc3cd}
+.foundry-award-group .trophygrid{padding:10px}
+@media(max-width:600px){.foundry-trophy-tabs button{padding:10px;font-size:.8rem}.foundry-award-group summary{flex-direction:column;align-items:flex-start}}

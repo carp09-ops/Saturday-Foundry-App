@@ -69,7 +69,7 @@ test('iOS installed app avoids deprecated black-translucent status bar geometry'
    assert.match(source,/apple-mobile-web-app-capable/);
    assert.match(source,/viewport-fit=cover/);
  }
- assert.match(index,/<meta name="theme-color" content="#24262B">/);
+ assert.match(index,/<meta name="theme-color" content="#0A0F1C">/);
  assert(index.includes(`<meta name="sf-version" content="${version}">`));
  assert(index.includes(`const SITE_VERSION='${version}'`));
  assert.match(index,/html\.sf-standalone \.bottomnav/);
