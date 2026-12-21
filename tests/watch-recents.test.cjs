@@ -127,7 +127,7 @@ test('Twitch parent follows Netlify, GitHub Pages, preview hosts and local devel
   }
 });
 
-test('narrow Twitch stage offers rotation; widening mounts a player without replacing it on every resize', () => {
+test('narrow Twitch stage plays a full-size player scaled to fit; resizing never replaces it', () => {
   const saif = w.watchCoaches().find(c => c.person_id === 'saif');
   w.document.body.innerHTML = w.watchStage(saif);
   const host = w.document.querySelector('.watch-twitch');
@@ -139,19 +139,23 @@ test('narrow Twitch stage offers rotation; widening mounts a player without repl
     disconnect() { disconnected = true; }
   };
   w.mountWatchPlayers();
-  assert.equal(host.querySelector('iframe'), null, 'undersized iframe never mounts');
-  assert.equal(host.querySelector('.watch-twitch-small').hidden, false);
-  assert.match(host.textContent, /Turn your phone sideways/);
+  const frame = host.querySelector('iframe');
+  assert.ok(frame, 'portrait mounts the player');
+  const stage = frame.closest('.watch-stage-twitch');
+  assert.ok(stage.classList.contains('watch-stage-scaled'), 'the 400 x 300 stage is scaled down, not shrunk');
+  assert.equal(stage.style.getPropertyValue('--tw-scale'), '0.9750');
+  assert.equal(host.querySelector('.watch-twitch-slot').style.height, '293px');
+  assert.equal(host.querySelector('.watch-twitch-small').hidden, true);
   assert.equal(host.querySelector('a').href, 'https://www.twitch.tv/saifkawash');
   width = 400; onResize();
-  const frame = host.querySelector('iframe');
-  assert.ok(frame, '400px wide container can load the player');
-  assert.ok(frame.closest('.watch-stage-twitch'), 'Twitch receives its 300px minimum height rule');
-  assert.equal(host.querySelector('.watch-twitch-small').hidden, true);
+  assert.equal(host.querySelector('iframe'), frame, 'reaching full size keeps the same player');
+  assert.equal(stage.classList.contains('watch-stage-scaled'), false);
+  assert.equal(host.querySelector('.watch-twitch-slot').style.height, '');
   width = 700; onResize();
   assert.equal(host.querySelector('iframe'), frame, 'normal resizing keeps playback intact');
-  width = 399; onResize();
-  assert.equal(host.querySelector('iframe'), null, 'rotation back to portrait removes the undersized player');
+  width = 354; onResize();
+  assert.equal(host.querySelector('iframe'), frame, 'rotation back to portrait keeps playback intact');
+  assert.equal(stage.style.getPropertyValue('--tw-scale'), '0.8850');
   w.document.body.innerHTML = ''; w.mountWatchPlayers();
   assert.equal(disconnected, true, 'navigation cleans up the observer');
   onResize();
