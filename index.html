@@ -798,6 +798,64 @@ html.sf-standalone.md .sf-bottom-ribbon{background:rgba(5,8,13,.82);border-color
 html.sf-standalone.md .sf-bottom-ribbon-text,html.sf-standalone.md .sf-ticker-card{color:#e6ebf3}
 html.sf-standalone.md .sf-ticker-card b{color:#ffa3c6}
 html.sf-standalone.md .sf-ticker-brand{border-color:rgba(255,255,255,.16)}
+
+/* ---- Appearance switch, commissioner inbox, stream review, season steps -------------------------------- */
+html.md .md-look{margin-top:26px}
+html.md .md-look .filterbar{display:flex;gap:4px;padding:4px;border-radius:30px;background:rgba(255,255,255,.07);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.16)}
+html.md .md-look .filterbar button{flex:1;min-height:40px;background:none;box-shadow:none}
+html.md .md-look .filterbar button.sel{background:var(--md-lens);box-shadow:var(--md-lens-rim)}
+html.md .commish-shortcut{position:relative}
+html.md .md-badge{position:absolute;top:-5px;right:-5px;min-width:19px;height:19px;padding:0 5px;border-radius:30px;display:grid;place-items:center;font:700 11px/1 Geist,sans-serif;color:#fff;background:var(--md-live);box-shadow:0 0 0 2px #0a0f1c,0 0 12px rgba(255,59,92,.7)}
+html.md .md-inbox{margin:0 0 16px;padding:16px;border-radius:var(--md-r);background:linear-gradient(160deg,rgba(255,106,166,.20),rgba(255,255,255,.05) 55%);box-shadow:var(--md-rim)}
+html.md .md-inbox-head{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+html.md .md-inbox-head h2{margin:0;font-size:19px}
+html.md .md-inbox-head span{min-width:24px;height:24px;padding:0 7px;border-radius:30px;display:grid;place-items:center;font:700 12px/1 Geist,sans-serif;background:var(--accent);color:#2a0d1a}
+html.md .md-inbox-row{display:flex;align-items:center;gap:12px;padding:12px 0 12px 12px;border-top:.5px solid var(--line);position:relative}
+html.md .md-inbox-row::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:3px;border-radius:3px;background:#8fb8ff}
+html.md .md-inbox-row.tone-live::before{background:var(--md-live);box-shadow:0 0 10px rgba(255,59,92,.8)}
+html.md .md-inbox-row.tone-warn::before{background:var(--md-gold)}
+html.md .md-inbox-row.tone-go::before{background:#58c985}
+html.md .md-inbox-row>div{flex:1;min-width:0;display:grid;gap:3px}
+html.md .md-inbox-row b{font-size:14.5px;font-weight:620;letter-spacing:-.015em;overflow-wrap:anywhere}
+html.md .md-inbox-row small{font-size:12.5px;color:var(--muted)}
+html.md .md-inbox-row button{flex:0 0 auto;min-height:38px;padding:0 15px;font-size:13px}
+html.md .md-clear{margin:8px 0 0;color:#c9f7da;font-size:14px}
+html.md .md-cand{margin:0 0 16px;padding:16px;border-radius:var(--md-r);background:linear-gradient(160deg,rgba(255,59,92,.20),rgba(255,255,255,.05) 60%);box-shadow:var(--md-rim)}
+html.md .md-cand p{margin:8px 0 0;font-size:13.5px;overflow-wrap:anywhere}
+html.md .md-cand-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+html.md .md-cand-acts :is(button,a){display:inline-flex;align-items:center;min-height:38px;padding:0 15px;font-size:13px;text-decoration:none;color:#fff}
+html.md .md-cand-frame{margin-top:12px;font-size:13px;color:var(--muted)}
+html.md .md-cand-frame img{display:block;width:100%;border-radius:14px}
+html.md .md-steps{display:flex;gap:6px;list-style:none;margin:0 0 14px;padding:0;counter-reset:step}
+html.md .md-steps li{flex:1;counter-increment:step;display:flex;align-items:center;gap:7px;min-height:36px;padding:0 10px;border-radius:30px;font:600 12.5px/1 Geist,sans-serif;color:rgba(255,255,255,.62);background:rgba(255,255,255,.06);box-shadow:inset 0 0 0 .5px rgba(255,255,255,.14)}
+html.md .md-steps li::before{content:counter(step);width:20px;height:20px;border-radius:50%;display:grid;place-items:center;font-size:11px;background:rgba(255,255,255,.14);color:#fff;flex:none}
+html.md .md-steps li.on{color:#fff;background:var(--md-lens);box-shadow:var(--md-lens-rim)}
+html.md .md-steps li.on::before{background:var(--accent);color:#2a0d1a}
+html.md .md-steps li.done::before{content:"✓";background:#58c985;color:#06210f}
+html.md .md-step[hidden],html.md .md-step-nav [hidden]{display:none!important}
+html.md .md-step-nav{display:flex;gap:10px;margin-top:14px}
+html.md .md-step-nav button{flex:1}
+html.md .md-step-msg:empty{display:none}
+html.md .md-roll-row{display:flex;justify-content:space-between;gap:12px;padding:11px 0;border-bottom:.5px solid var(--line);font-size:14px}
+html.md .md-roll-row span{color:var(--muted);text-align:right}
+html.md .md-roll-row.move span{color:var(--md-gold)}
+html.md .md-roll-row.head b{font-size:17px}
+html.md .md-roll-summary .muted{margin:12px 0}
+/* ---- Long lists, Reduce Transparency, Increase Contrast ------------------------------------------------- */
+html.md .page-scores .sports-card{content-visibility:auto;contain-intrinsic-size:auto 236px}
+@media (prefers-reduced-transparency:reduce){
+ html.md *,html.md *::before,html.md *::after{-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+ html.md{--md-tile:linear-gradient(160deg,#252c3c,#171d2a);--md-lens:linear-gradient(180deg,#4a546a,#343d51);--surface:#1c2331;--white:#1f2636;--panel:#1a2130;--canvas:#10151f}
+ html.md .bottomnav{background:#1b2232!important}
+ html.md .md-scrolled .mast,html.md .md-jumps{background:#0a0f1c}
+ html.md dialog.sheet,html.md .md-menu{background:#161c29}
+ html.md .md-chip,html.md .broadcast-channel{background:#3a4358}
+}
+@media (prefers-contrast:more){html.md{--muted:#e9eef6;--subtle:#d5dce8;--line:rgba(255,255,255,.34);--line-strong:rgba(255,255,255,.5)}html.md .bottomnav button{color:#fff}html.md .md-headline .md-dim{opacity:.9}}
+html.md .md-inbox-row button,html.md .md-cand-acts :is(button,a){width:auto;margin:0}
+html.md .md-cand-acts{align-items:center}
+html.md .office-list-row button{width:auto;flex:none;min-height:40px;padding:0 18px}
+.md-look{margin-top:26px}
 </style></head><body><a class="sr-only" href="#mainContent">Skip to content</a><div class="site-app" id="app"><main class="content"><img class="loading-logo" src="assets/graphite/brand/foundry-shield.webp" alt="" aria-hidden="true"><h1>Saturday Foundry</h1><p>Loading your league…</p><noscript>Open Saturday Foundry in Safari or Chrome with JavaScript enabled.</noscript></main></div><dialog class="sheet" id="detailSheet" aria-labelledby="sheetTitle"></dialog><script>
 const iconPaths={home:'M3 10 12 3l9 7M5 9v12h5v-7h4v7h5V9',scores:'M4 5h16v15H4zM8 3v4m8-4v4M4 10h16M8 14h2m4 0h2m-8 3h2m4 0h2',teams:'M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8m9-7a4 4 0 0 1 0 8m1 3a4 4 0 0 1 3 4v2',watch:'M3 6h18v12H3zM10 9.5v5l4.5-2.5z',standings:'M4 20V10h4v10m2 0V4h4v16m2 0v-7h4v7M2 21h20',legacy:'M8 3h8v7a4 4 0 0 1-8 0V3Zm0 2H4v3a4 4 0 0 0 4 4m8-7h4v3a4 4 0 0 1-4 4m-4 2v5m-4 2h8m-7 0v-2h6v2',play:'M7 4l13 8-13 8z',bell:'M5 17h14l-2-3V9a5 5 0 0 0-10 0v5l-2 3Zm5 4h4M12 2v2',arrow:'m9 5 7 7-7 7',back:'m15 5-7 7 7 7',down:'m6 9 6 6 6-6',search:'M10 17a7 7 0 1 0 0-14 7 7 0 0 0 0 14m5-2 6 6',star:'m12 3 2.8 5.7 6.2.9-4.5 4.4 1.1 6.2L12 17.3l-5.6 2.9 1.1-6.2L3 9.6l6.2-.9Z',close:'m6 6 12 12M18 6 6 18',refresh:'M23 4v6h-6M20.49 15a9 9 0 1 1-2.12-9.36L23 10'};
 function ico(n){return `<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="${iconPaths[n]||iconPaths.arrow}"/></svg>`}
@@ -1144,7 +1202,7 @@ function teamRecordMap(){
 function recordChip(id){const r=teamRecordMap().get(id);return r&&(r.w+r.l)>0?`<span class="team-rec">${r.w}–${r.l}</span>`:''}
 function card(g,featured=false,scoreEntry=false){const awayCell=g.final?`<b class="${g.a<g.h?'loser':''}">${esc(g.a)}</b>`:`<span class="kick-cell">${esc(kickoffTime(g)||'—')}</span>`,homeCell=g.final?`<b class="${g.h<g.a?'loser':''}">${esc(g.h)}</b>`:`<span class="kick-cell net">${g.projected_network?broadcastTag(g):esc(networkShort(g))}</span>`,footContext=g.final?(g.projected_network?broadcastTag(g):esc(g.event_name||networkShort(g)||'')):esc(g.event_name||''),scoreAction=scoreEntry&&typeof scoreEntryAllowed==='function'&&scoreEntryAllowed(g)?`<button class="card-score-entry" onclick="beginResult('${uid(g.id)}')">Enter final score</button>`:'';return `<article class="sports-card"><div class="cardmeta"><span>${featured?'YOUR TEAM · ':''}${esc(g.week_label||'Week '+g.week_number)}</span>${postseasonChip(g)}${liveChip(g)}<span class="result-state">${esc(cardState(g))}</span></div><button class="match-open" onclick="openGame('${uid(g.id)}')" aria-label="${esc(g.away+' at '+g.home)}"><div class="match-team">${seasonLogo(g.awayId,g.away)}<span>${rankPrefix(g,g.awayId)}${esc(g.away)}${recordChip(g.awayId)}</span>${awayCell}</div><div class="match-team">${seasonLogo(g.homeId,g.home)}<span>${rankPrefix(g,g.homeId)}${esc(g.home)}${recordChip(g.homeId)}</span>${homeCell}</div></button>${dynastyLine(g)}${scoreAction}<div class="match-foot"><button onclick="openGame('${uid(g.id)}')">${g.final?'Game summary':'Matchup details'} ${ico('arrow')}</button><span class="match-context">${footContext}</span></div></article>`}
 function scheduleRows(gs,id=selectedTeam){if(!gs.length)return '';const row=g=>{const home=g.homeId===id,opp=home?g.away:g.home,oppId=home?g.awayId:g.homeId,ours=home?g.h:g.a,theirs=home?g.a:g.h;return `<button class="schedule-row" onclick="openGame('${uid(g.id)}')"><small>Wk ${esc(g.week_number)}</small>${logo(oppId,opp)}<span>${home?'vs':'at'} ${esc(opp)}</span><span class="outcome ${ours<theirs?'loss':''}">${g.final?(ours>theirs?'W':'L'):''}</span><b>${g.final?esc(ours+'–'+theirs):'—'}</b></button>`};const byWeek=new Map();gs.forEach(g=>{const w=num(g.week_number);if(!byWeek.has(w))byWeek.set(w,[]);byWeek.get(w).push(g)});const reg=new Set(regularWeeks()),weeks=[...new Set([...reg,...byWeek.keys()])].sort((a,b)=>a-b),name=teamData(id).name;return weeks.map(w=>byWeek.has(w)?byWeek.get(w).map(row).join(''):reg.has(w)?`<div class="schedule-row bye"><small>Wk ${w}</small>${logo(id,name)}<span>Bye week</span><span></span><b>—</b></div>`:'').join('')}
-async function start(){if(mutationPending)return;busy=true;loadError='';render();const serial=++loadSerial;try{const s=await refreshSession();if(serial!==loadSerial)return;if(!s){busy=false;render();return}const warnings=[];const [dynasties,teams,leaguePrograms]=await Promise.all([read('v_my_dynasties','order=joined_at.asc'),read('teams','order=id.asc','id,name,abbreviation,conference,logo_url,espn_team_id,primary_color'),optional('Team badges',read('v_my_programs','order=dynasty_id.asc,season_id.asc,season_program_id.asc'),warnings,null)]);if(serial!==loadSerial)return;model={...model,dynasties,teams,leaguePrograms:leaguePrograms||[],leagueProgramsReady:leaguePrograms!==null,warnings};const pref=preference();const target=dynasties.find(d=>d.dynasty_id===pref.dynasty)||(dynasties.length===1?dynasties[0]:null);if(target)await loadDynasty(target.dynasty_id);else{dynasty=season=null;busy=false;route='leagues';render()}}catch(e){if(serial===loadSerial){busy=false;loadError=e.message;render()}}}
+async function start(){if(mutationPending)return;busy=true;loadError='';render();const serial=++loadSerial;try{const s=await refreshSession();if(serial!==loadSerial)return;if(!s){busy=false;render();return}const warnings=[];const [dynasties,teams,leaguePrograms]=await Promise.all([read('v_my_dynasties','order=joined_at.asc'),read('teams','order=id.asc','id,name,abbreviation,conference,logo_url,espn_team_id,primary_color,secondary_color'),optional('Team badges',read('v_my_programs','order=dynasty_id.asc,season_id.asc,season_program_id.asc'),warnings,null)]);if(serial!==loadSerial)return;model={...model,dynasties,teams,leaguePrograms:leaguePrograms||[],leagueProgramsReady:leaguePrograms!==null,warnings};const pref=preference();const target=dynasties.find(d=>d.dynasty_id===pref.dynasty)||(dynasties.length===1?dynasties[0]:null);if(target)await loadDynasty(target.dynasty_id);else{dynasty=season=null;busy=false;route='leagues';render()}}catch(e){if(serial===loadSerial){busy=false;loadError=e.message;render()}}}
 async function login(form){const b=form.querySelector('button[type=submit]'),notice=$('loginMessage');b.disabled=true;b.textContent='Signing in…';notice.textContent='';try{const s=await req('/auth/v1/token?grant_type=password',{method:'POST',body:{email:form.elements.email.value.trim(),password:form.elements.password.value},timeoutMs:12000});save(s);form.elements.password.value='';await start()}catch(e){notice.textContent=e.message;b.disabled=false;b.textContent='Sign in'}}
 async function logout(){if(mutationPending)return;++loadSerial;const s=session();save(null);model={...model,dynasties:[],programs:[],standings:[],scheduleGames:[],career:[],stops:[],trophies:[],myPrograms:[],leaguePrograms:[],leagueProgramsReady:false,history:[],stories:[],rankings:[],coachStreams:[],liveStatus:[],recentBroadcasts:[],warnings:[]};dynasty=season=null;trail=[];busy=false;loadError='';render();if(s?.access_token)try{await req('/auth/v1/logout',{method:'POST',token:s.access_token})}catch{}}
 async function loadDynasty(id){const target=model.dynasties.find(d=>d.dynasty_id===id);if(!target||mutationPending)return;const serial=++loadSerial;busy=true;loadError='';render();try{const warnings=[];const [seasons,career,trophies,myPrograms,stops,history,titleFinals]=await Promise.all([read('v_dynasty_seasons',`dynasty_id=eq.${uid(id)}&order=season_number.desc`),optional('Career records',read('v_coach_career_stats',`dynasty_id=eq.${uid(id)}&order=wins.desc,person_id.asc`),warnings),optional('Trophy room',read('v_trophy_room',`dynasty_id=eq.${uid(id)}&order=season_number.desc,id.asc`),warnings),read('v_my_programs',`dynasty_id=eq.${uid(id)}&order=season_id.asc`),optional('Career journey',readRpc('get_coach_career_stops',{p_dynasty_id:id}),warnings),optional('Rivalry history',read('v_game_entries',`dynasty_id=eq.${uid(id)}&status=eq.completed&order=season_number.desc,week_number.desc,id.asc,person_id.asc`),warnings),optional('Defending champion',read('v_schedule_entries',`dynasty_id=eq.${uid(id)}&game_type=eq.national_championship&status=eq.completed&order=season_number.desc`,'season_id,team_id,opponent_team_id,points_for,points_against'),warnings)]);if(serial!==loadSerial)return;dynasty=target;model={...model,seasons,career,trophies,myPrograms,stops,history,titleFinals,warnings,leaguePrograms:[...model.leaguePrograms.filter(p=>p.dynasty_id!==id),...myPrograms]};const selected=currentLeagueSeason();season=null;if(selected)await loadSeason(selected.season_id);else{busy=false;route='seasons';render()}}catch(e){if(serial===loadSerial){busy=false;loadError=e.message;render()}}}
@@ -2406,8 +2464,23 @@ window.addEventListener('pagehide',stopPersonalCareerLive);window.addEventListen
    the existing screens. It never reads or writes league data on its own: every button calls a function
    that already exists (go, openGame, beginResult, openAddGame …). Remove this file and matchday.css from
    tools/build-site.py to return to the Graphite & Crimson presentation. */
+const MD_LOOK_KEY='sf_look_v1';
+function mdClassic(){try{return localStorage.getItem(MD_LOOK_KEY)==='classic'}catch(e){return false}}
+function mdApplyLook(){const c=mdClassic();document.documentElement.classList.toggle('md',!c);document.querySelector('meta[name="theme-color"]')?.setAttribute('content',c?'#24262B':'#0A0F1C')}
+function mdSetLook(v){try{if(v==='classic')localStorage.setItem(MD_LOOK_KEY,'classic');else localStorage.removeItem(MD_LOOK_KEY)}catch(e){}mdApplyLook();render()}
+function mdLookControl(main){if(main.querySelector('.md-look'))return;const c=mdClassic(),b=(v,n,on)=>`<button class="${on?'sel':''}" aria-pressed="${on}" onclick="mdSetLook('${v}')">${n}</button>`;const html=`<section class="md-look"><div class="sectionhead"><h2>Appearance</h2></div><div class="filterbar">${b('glass','Matchday Glass',!c)}${b('classic','Classic',c)}</div><p class="muted">Saved on this device only. Classic is the Graphite &amp; Crimson look.</p></section>`;const foot=main.querySelector(':scope > .footer');if(foot)foot.insertAdjacentHTML('beforebegin',html);else main.insertAdjacentHTML('beforeend',html)}
+mdApplyLook();
 const MD_COLORS={'Air Force':'#003087','Akron':'#041E42','Alabama':'#9E1B32','Appalachian State':'#222222','Arizona':'#AB0520','Arizona State':'#8C1D40','Arkansas':'#9D2235','Arkansas State':'#CC092F','Army':'#2C2A29','Auburn':'#0C2340','BYU':'#002E5D','Ball State':'#BA0C2F','Baylor':'#154734','Boise State':'#0033A0','Boston College':'#98002E','Bowling Green':'#FE5000','Buffalo':'#005BBB','California':'#003262','Central Michigan':'#6A0032','Charlotte':'#046A38','Cincinnati':'#E00122','Clemson':'#F56600','Coastal Carolina':'#006F71','Colorado':'#565A5C','Colorado State':'#1E4D2B','Delaware':'#00539F','Duke':'#003087','East Carolina':'#592A8A','Eastern Michigan':'#006633','FIU':'#081E3F','Florida':'#0021A5','Florida Atlantic':'#003366','Florida International':'#081E3F','Florida State':'#782F40','Fresno State':'#DB0032','Georgia':'#BA0C2F','Georgia Southern':'#011E41','Georgia State':'#0039A6','Georgia Tech':'#B3A369','Hawai\'i':'#024731','Houston':'#C8102E','Illinois':'#E84A27','Indiana':'#990000','Iowa':'#2B2B2B','Iowa State':'#C8102E','Jacksonville State':'#CC0000','James Madison':'#450084','Kansas':'#0051BA','Kansas State':'#512888','Kennesaw State':'#B58500','Kent State':'#002664','Kentucky':'#0033A0','LSU':'#461D7C','Liberty':'#0A254E','Louisiana':'#CE181E','Louisiana Tech':'#002F8B','Louisiana-Monroe':'#840029','Louisville':'#AD0000','Marshall':'#00B140','Maryland':'#E03A3E','Memphis':'#003087','Miami':'#F47321','Miami (OH)':'#B61E2E','Michigan':'#00274C','Michigan State':'#18453B','Middle Tennessee':'#0066CC','Minnesota':'#7A0019','Mississippi State':'#660000','Missouri':'#B8860B','Missouri State':'#5E0009','NC State':'#CC0000','Navy':'#00205B','Nebraska':'#E41C38','Nevada':'#003366','New Mexico':'#BA0C2F','New Mexico State':'#8C0B42','North Carolina':'#4B9CD3','North Dakota State':'#0A5640','North Texas':'#00853E','Northern Illinois':'#BA0C2F','Northwestern':'#4E2A84','Notre Dame':'#0C2340','Ohio':'#00694E','Ohio State':'#BB0000','Oklahoma':'#841617','Oklahoma State':'#FF7300','Old Dominion':'#003057','Ole Miss':'#CE1126','Oregon':'#154733','Oregon State':'#DC4405','Penn State':'#041E42','Pittsburgh':'#003594','Purdue':'#9D8346','Rice':'#00205B','Rutgers':'#CC0033','SMU':'#0033A0','Sacramento State':'#043927','Sam Houston':'#F56423','San Diego State':'#A6192E','San Jose State':'#0055A2','South Alabama':'#00205B','South Carolina':'#73000A','South Florida':'#006747','Southern Miss':'#B38600','Southern Mississippi':'#B38600','Stanford':'#8C1515','Syracuse':'#F76900','TCU':'#4D1979','Temple':'#9D2235','Tennessee':'#FF8200','Texas':'#BF5700','Texas A&M':'#500000','Texas State':'#501214','Texas Tech':'#CC0000','Toledo':'#15397F','Troy':'#8A2432','Tulane':'#006747','Tulsa':'#002D72','UAB':'#1E6B52','UCF':'#8F7A3F','UCLA':'#2D68C4','UConn':'#000E2F','UL Monroe':'#840029','UMass':'#881C1C','UNLV':'#CF0A2C','USC':'#990000','UTEP':'#FF8200','UTSA':'#F15A22','Utah':'#CC0000','Utah State':'#0F2439','Vanderbilt':'#866D4B','Virginia':'#232D4B','Virginia Tech':'#630031','Wake Forest':'#9E7E38','Washington':'#4B2E83','Washington State':'#981E32','West Virginia':'#002855','Western Kentucky':'#C60C30','Western Michigan':'#6C4023','Wisconsin':'#C5050C','Wyoming':'#492F24'};
-function mdColor(id){const t=teamData(id)||{},c=String(t.primary_color||'');if(/^#[0-9a-f]{6}$/i.test(c))return c;return MD_COLORS[t.name]||'#3a4152'}
+const mdHex=c=>/^#[0-9a-f]{6}$/i.test(String(c||''))?String(c):'';
+const mdRgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+// A stage colour must carry white text: not near-black, not near-white.
+const mdUsable=c=>{if(!c)return false;const v=mdRgb(c);return Math.max(...v)>=56&&Math.min(...v)<=170};
+const mdFar=(a,b)=>{const x=mdRgb(a),y=mdRgb(b);return Math.hypot(x[0]-y[0],x[1]-y[1],x[2]-y[2])};
+const mdShade=(c,k)=>'#'+mdRgb(c).map(v=>Math.max(0,Math.min(255,Math.round(v*k+(k>1?40:0)))).toString(16).padStart(2,'0')).join('');
+function mdPalette(id){const t=teamData(id)||{};return [mdHex(t.primary_color)||MD_COLORS[t.name]||'',mdHex(t.secondary_color)].filter(mdUsable)}
+function mdColor(id){const t=teamData(id)||{},p=mdHex(t.primary_color);return mdPalette(id)[0]||(p&&Math.min(...mdRgb(p))<=215?mdShade(p,1.3):'')||'#3a4152'}
+// Two teams in near-identical colours get the alternate colour of one of them so the split still reads.
+function mdColors(ids){const cols=ids.map(mdColor);if(ids.length===2&&mdFar(cols[0],cols[1])<80){const a=mdPalette(ids[0]).find(c=>mdFar(c,cols[1])>=80),b=mdPalette(ids[1]).find(c=>mdFar(c,cols[0])>=80);if(a)cols[0]=a;else if(b)cols[1]=b;else cols[1]=mdShade(cols[1],.45)}return cols}
 function mdCoached(){return (model.programs||[]).filter(p=>p.person_id&&p.team_id).map(p=>p.team_id)}
 function mdLeague(){const mine=season?myTeam():null,ids=[mine,...mdCoached().filter(x=>x!==mine)].filter(Boolean).slice(0,3);return ids.length>2?{mode:'trio',teams:ids}:ids.length===2?{mode:'duo',teams:ids,badge:''}:ids.length?{mode:'solo',teams:ids}:{mode:'brand',teams:[]}}
 function mdGame(g){return g&&!g.is_bye&&g.homeId&&g.awayId?{mode:'duo',teams:[g.awayId,g.homeId],badge:g.final?'FINAL':'AT',game:g}:null}
@@ -2446,12 +2519,12 @@ function mdHomeHeadline(ctx){
  const g=ctx.game,mine=myTeam();if(!g||!mine)return '';
  const away=g.awayId===mine,me=away?g.awayId:g.homeId,them=away?g.homeId:g.awayId,rk=id=>{const r=displayRank(g,id);return r?`<small>#${r}</small> `:''},name=id=>esc(id===g.awayId?g.away:g.home),pts=id=>g.final?` <b>${esc(id===g.awayId?g.a:g.h)}</b>`:'';
  const won=g.final&&num(away?g.a:g.h)>num(away?g.h:g.a);
- const status=g.final?`Week ${esc(g.week_number)} · Final${g.overtime?' · OT':''} · ${won?'Win':'Loss'}`:`Week ${esc(g.week_number)} · Your next game`;
+ const idle=!g.final&&num(g.week_number)!==num(week),status=g.final?`Week ${esc(g.week_number)} · Final${g.overtime?' · OT':''} · ${won?'Win':'Loss'}`:idle?`Week ${esc(week)} · Bye week · Next up, week ${esc(g.week_number)}`:`Week ${esc(g.week_number)} · Your next game`;
  return `<div class="md-kicker">${status}</div><button class="md-headline" onclick="openGame('${uid(g.id)}')" aria-label="Open game details"><span>${rk(me)}${name(me)}${pts(me)}</span><span class="md-dim">${g.final?'':(away?'at ':'vs ')}${rk(them)}${name(them)}${pts(them)}</span></button>`;
 }
 function mdStage(main){
  const ctx=mdContext(),stage=document.createElement('section');
- const cols=ctx.teams.map(mdColor);
+ const cols=mdColors(ctx.teams);
  stage.className=`md-stage md-${ctx.mode}${route==='home'?' md-tall':''}`;
  stage.style.setProperty('--c1',cols[0]||'#c72d40');stage.style.setProperty('--c2',cols[1]||cols[0]||'#1f8f55');stage.style.setProperty('--c3',cols[2]||cols[1]||cols[0]||'#5b3fd0');
  const art=ctx.mode==='brand'?`<img class="md-brandmark" src="${BRAND_ASSET}foundry-shield.webp" alt="">`:ctx.teams.map((id,i)=>`<span class="md-logo md-l${i+1}">${logo(id)}</span>`).join('')+(ctx.mode==='duo'&&ctx.badge?`<span class="md-vs">${esc(ctx.badge==='FINAL'?'F':ctx.badge)}</span>`:'');
@@ -2474,9 +2547,95 @@ function mdStage(main){
  const rail=mdRail();if(rail)stage.insertAdjacentHTML('afterend',rail);
  if(rail){const set=MD_RAILS.find(r=>r.routes.includes(route)).routes;main.querySelectorAll('.filterbar').forEach(f=>{const bs=[...f.querySelectorAll('button')];if(bs.length&&bs.every(x=>{const m=/^go\('(\w+)'\)$/.exec(x.getAttribute('onclick')||'');return m&&set.includes(m[1])}))f.classList.add('md-dup')})}
  main.querySelector('.md-rail .on')?.scrollIntoView?.({block:'nearest',inline:'center'});
- if(route==='office'){const heads=[...main.querySelectorAll('.sectionhead h2')].filter(h=>!h.closest('.md-emptied'));if(heads.length>2){heads.forEach((h,i)=>{h.closest('.sectionhead').id='md-sec-'+i});stage.insertAdjacentHTML('afterend',`<nav class="section-jumps md-jumps" aria-label="Office sections">${heads.map((h,i)=>`<button onclick="mdJump('md-sec-${i}')">${esc(h.textContent)}</button>`).join('')}</nav>`)}}
+
+ if(route==='office'&&mdManager()){stage.insertAdjacentHTML('afterend',`<section class="md-inbox" aria-label="Needs attention">${mdInboxHtml(mdInboxItems())}</section>`);mdRollover(main)}
+ if(route==='result'&&resultDraft?.mdCandidate)mdCandidateNote(main);
+ if(route==='office'){const heads=[...main.querySelectorAll('.sectionhead h2')].filter(h=>!h.closest('.md-emptied'));if(heads.length>2){heads.forEach((h,i)=>{h.closest('.sectionhead').id='md-sec-'+i});(main.querySelector('.md-inbox')||stage).insertAdjacentHTML('afterend',`<nav class="section-jumps md-jumps" aria-label="Office sections">${heads.map((h,i)=>`<button onclick="mdJump('md-sec-${i}')">${esc(h.textContent)}</button>`).join('')}</nav>`)}}
 }
 let mdFabOpen=false,mdLastRoute='';
+/* Commissioner inbox. Built only from data the app has already loaded plus a read of stream-detected
+   finals. Every action opens an existing screen or form; nothing here writes to the league. */
+let mdCand={key:'',rows:[],at:0,busy:false},mdRollStep=1;
+const mdManager=()=>typeof canManage==='function'&&canManage()&&!!dynasty;
+const mdCoachName=id=>(model.programs||[]).find(p=>String(p.person_id)===String(id))?.coach_name||'a coach';
+function mdLoadCandidates(){
+ if(!mdManager()||typeof read!=='function')return;
+ const key=String(dynasty.dynasty_id);
+ if(mdCand.busy||(mdCand.key===key&&Date.now()-mdCand.at<60000))return;
+ mdCand.busy=true;
+ read('stream_score_candidates','dynasty_id=eq.'+encodeURIComponent(key)+'&accepted_at=is.null&order=captured_at.desc&limit=20','id,game_id,person_id,season_id,week_number,home_score,away_score,overtime,evidence,stream_url,captured_at')
+  .then(rows=>{mdCand={key,rows:Array.isArray(rows)?rows:[],at:Date.now(),busy:false};mdInboxPaint()})
+  .catch(()=>{mdCand={key,rows:[],at:Date.now(),busy:false}});
+}
+function mdInboxItems(){
+ if(!mdManager()||!season||typeof activeSeason!=='function'||!activeSeason())return [];
+ const out=[],listed=new Set(),all=new Map(games().filter(g=>!g.is_bye).map(g=>[g.id,g])),coached=new Set(mdCoached().map(String)),nm=g=>`${g.away} at ${g.home}`;
+ for(const c of (mdCand.key===String(dynasty.dynasty_id)?mdCand.rows:[])){const g=all.get(c.game_id);if(!g||g.final||String(c.season_id)!==String(season.season_id)||listed.has(g.id))continue;listed.add(g.id);
+  out.push({tone:'live',count:true,title:`Stream final detected: ${g.away} ${num(c.away_score)}, ${g.home} ${num(c.home_score)}${c.overtime?' (OT)':''}`,sub:`Week ${g.week_number} · from ${mdCoachName(c.person_id)}'s stream · not saved until you review it`,act:'Review',fn:`mdReviewCandidate('${uid(c.id)}')`})}
+ for(const v of (typeof h2hMeta==='object'&&h2hMeta?.results||[])){const g=all.get(v.game_id);if(!g||listed.has(g.id))continue;
+  if(v.status==='disputed'){listed.add(g.id);out.push({tone:'warn',count:true,title:`Disputed final: ${nm(g)}`,sub:`Week ${g.week_number} · the two coaches reported different scores`,act:'Resolve',fn:`beginCorrection('${uid(g.id)}')`})}
+  else if(v.status==='pending'){listed.add(g.id);out.push({tone:'info',title:`Waiting for the second coach: ${nm(g)}`,sub:`Week ${g.week_number} · one coach has reported this game`,act:'Open',fn:`openGame('${uid(g.id)}')`})}}
+ const wk=[...all.values()].filter(g=>num(g.week_number)===num(week)&&(coached.has(String(g.homeId))||coached.has(String(g.awayId)))),open=wk.filter(g=>!g.final);
+ for(const g of open){if(listed.has(g.id))continue;listed.add(g.id);const who=[g.awayId,g.homeId].filter(id=>coached.has(String(id))).map(id=>program(id)?.coach_name).filter(Boolean).join(' and ');
+  out.push({tone:'info',title:`No final yet: ${nm(g)}`,sub:`Week ${g.week_number}${who?' · waiting on '+who:''}`,act:'Enter final',fn:`beginCorrection('${uid(g.id)}')`})}
+ if(wk.length&&!open.length)out.push({tone:'go',title:`Week ${num(week)} is complete`,sub:`All ${wk.length} coach game${wk.length===1?' is':'s are'} final`,act:`Set week ${num(week)+1}`,fn:'mdNextWeek()'});
+ return out;
+}
+function mdInboxHtml(items){return `<div class="md-inbox-head"><h2>Needs attention</h2>${items.length?`<span>${items.length}</span>`:''}</div>${items.map(i=>`<div class="md-inbox-row tone-${i.tone}"><div><b>${esc(i.title)}</b><small>${esc(i.sub)}</small></div><button class="secondary" onclick="${i.fn}">${esc(i.act)}</button></div>`).join('')||'<p class="md-clear">All clear. Nothing needs you right now.</p>'}`}
+function mdInboxPaint(){
+ if(mdClassic())return;
+ const items=mdInboxItems(),n=items.filter(i=>i.count).length,btn=document.querySelector('.commish-shortcut');
+ if(btn){btn.querySelector('.md-badge')?.remove();if(n)btn.insertAdjacentHTML('beforeend',`<span class="md-badge" aria-label="${n} need review">${n}</span>`)}
+ const box=document.querySelector('#mainContent .md-inbox');if(box)box.innerHTML=mdInboxHtml(items);
+}
+function mdNextWeek(){const f=document.getElementById('activeWeek');if(!f)return;f.value=num(week)+1;f.scrollIntoView({block:'center'});f.focus({preventScroll:true})}
+function mdReviewCandidate(id){
+ const c=mdCand.rows.find(x=>String(x.id)===String(id)),g=c&&games().find(g=>g.id===c.game_id);
+ if(!c||!g||g.final||!mdManager()||typeof beginCorrection!=='function')return;
+ beginCorrection(g.id);
+ if(resultDraft&&resultDraft.gameId===g.id&&route==='result'){resultDraft.away=String(num(c.away_score));resultDraft.home=String(num(c.home_score));resultDraft.overtime=!!c.overtime;resultDraft.mdCandidate=c.id;render()}
+}
+function mdCandidateNote(main){
+ const c=mdCand.rows.find(x=>String(x.id)===String(resultDraft?.mdCandidate));if(!c||main.querySelector('.md-cand'))return;
+ const when=c.captured_at?new Date(c.captured_at).toLocaleString([], {month:'short',day:'numeric',hour:'numeric',minute:'2-digit'}):'',link=/^https:\/\/(www\.)?(twitch\.tv|youtube\.com|youtu\.be)\//i.test(String(c.stream_url||''))?c.stream_url:'';
+ const html=`<section class="md-cand"><b>Detected from ${esc(mdCoachName(c.person_id))}'s stream${when?' · '+esc(when):''}</b><p>${esc(c.evidence||'')}</p><p class="muted">The score below is filled in from the stream. Check it, then review and save as usual. Nothing is saved until you confirm.</p><div class="md-cand-acts"><button type="button" class="secondary" onclick="mdCandidateFrame('${uid(c.id)}',this)">Show captured frame</button>${link?`<a class="secondary" href="${esc(link)}" target="_blank" rel="noopener noreferrer">Open stream</a>`:''}</div><div class="md-cand-frame"></div></section>`;
+ (main.querySelector('.md-stage')||main.firstElementChild)?.insertAdjacentHTML('afterend',html);
+}
+function mdCandidateFrame(id,btn){
+ const box=btn.closest('.md-cand')?.querySelector('.md-cand-frame');if(!box||!uid(id))return;btn.disabled=true;
+ read('stream_score_candidates','id=eq.'+encodeURIComponent(id),'image_data').then(rows=>{let d=String(rows?.[0]?.image_data||'');if(d&&!d.startsWith('data:'))d='data:image/jpeg;base64,'+d;
+  if(/^data:image\/(png|jpe?g|webp);base64,[A-Za-z0-9+\/=]+$/.test(d)){const img=new Image();img.alt='Frame captured from the stream';img.src=d;box.replaceChildren(img)}else{box.textContent='The captured frame is not available.';btn.disabled=false}})
+  .catch(()=>{box.textContent='Could not load the captured frame.';btn.disabled=false});
+}
+/* Start next season as three steps over the existing form. The submit button, its checks and its
+   confirmation are the existing ones; the steps only arrange and summarise what is already there. */
+function mdRollover(main){
+ const panel=main.querySelector('#rolloverPanel'),form=panel?.closest('form');if(!form||form.dataset.mdSteps)return;form.dataset.mdSteps='1';form.classList.add('md-wizard');
+ const mk=n=>{const d=document.createElement('div');d.className='md-step';d.dataset.step=n;return d},s=[mk(1),mk(2),mk(3)],year=form.querySelector('#rolloverYear');
+ [...form.children].forEach(k=>{if(k===panel)s[1].appendChild(k);else if(year&&(k===year||k.matches('label[for="rolloverYear"]')||k.contains(year)))s[0].appendChild(k);else s[2].appendChild(k)});
+ s[0].insertAdjacentHTML('beforeend','<p class="muted">Leave the year blank to use the next year automatically.</p>');
+ s[1].insertAdjacentHTML('afterbegin','<p class="muted">Choose Stay or Change for every coach. Earlier seasons and career history are kept.</p>');
+ s[2].insertAdjacentHTML('afterbegin','<div id="mdRollSummary" class="md-roll-summary"></div>');
+ form.insertAdjacentHTML('afterbegin','<ol class="md-steps" aria-label="Steps"><li>Season</li><li>Coaches</li><li>Review</li></ol>');
+ form.append(...s);
+ form.insertAdjacentHTML('beforeend','<p class="error-message md-step-msg" aria-live="polite"></p><div class="md-step-nav"><button type="button" class="secondary" data-back onclick="mdRollGo(-1,this.form)">Back</button><button type="button" class="primary" data-next onclick="mdRollGo(1,this.form)">Next</button></div>');
+ mdRollShow(form);
+}
+function mdRollShow(form){
+ form.querySelectorAll('.md-step').forEach(d=>{d.hidden=Number(d.dataset.step)!==mdRollStep});
+ form.querySelectorAll('.md-steps li').forEach((li,i)=>{li.classList.toggle('on',i+1===mdRollStep);li.classList.toggle('done',i+1<mdRollStep);if(i+1===mdRollStep)li.setAttribute('aria-current','step');else li.removeAttribute('aria-current')});
+ const back=form.querySelector('[data-back]'),next=form.querySelector('[data-next]');if(back)back.hidden=mdRollStep===1;if(next)next.hidden=mdRollStep===3;
+}
+function mdRollGo(d,form){
+ if(!form)return;const msg=form.querySelector('.md-step-msg'),say=t=>{if(msg)msg.textContent=t};say('');
+ if(d>0&&mdRollStep===1){const raw=form.elements.rolloverYear?.value.trim()||'',y=Number(raw);if(raw&&(!Number.isInteger(y)||y<2020||y>2100))return say('Enter a valid four-digit season year.')}
+ if(d>0&&mdRollStep===2){const sel=[...form.querySelectorAll('select[data-rollover-coach]')];if(!sel.length)return say('Coach assignments are still loading. Try again in a moment.');if(sel.some(x=>!x.value))return say('Select Stay or Change for every coach.');
+  const seen=new Set();for(const x of sel){if(seen.has(x.value))return say('Two coaches cannot take the same program.');seen.add(x.value)}
+  const raw=form.elements.rolloverYear?.value.trim()||'',auto=form.elements.rolloverYear?.placeholder||'';
+  const rows=sel.map(x=>{const lab=form.querySelector(`label[for="${x.id}"]`)?.textContent||'',who=lab.split(' — ')[0]||'Coach',opt=x.selectedOptions[0]?.textContent||'',stay=/^Stay/.test(opt),team=opt.replace(/^(Stay|Change) · /,'').replace(/ · currently .*$/,'');return `<div class="md-roll-row${stay?'':' move'}"><b>${esc(who)}</b><span>${stay?'Stays at':'Moves to'} ${esc(team)}</span></div>`}).join('');
+  const box=form.querySelector('#mdRollSummary');if(box)box.innerHTML=`<div class="md-roll-row head"><b>Season ${num(season?.season_number)+1}</b><span>${esc(raw||(auto?auto+' (automatic)':'Year set automatically'))}</span></div>${rows}<p class="muted">Nothing is created yet. Starting the season asks you to confirm, and this season stays in the archive unchanged.</p>`}
+ mdRollStep=Math.max(1,Math.min(3,mdRollStep+d));mdRollShow(form);form.querySelector('.md-steps')?.scrollIntoView({block:'nearest'});
+}
 function mdJump(id){document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
 function mdToggleFab(force){mdFabOpen=typeof force==='boolean'?force:!mdFabOpen;const f=document.querySelector('.md-fab'),m=document.querySelector('.md-menu');if(f){f.classList.toggle('open',mdFabOpen);f.setAttribute('aria-expanded',String(mdFabOpen))}if(m)m.classList.toggle('open',mdFabOpen)}
 function mdAct(fn){mdToggleFab(false);fn()}
@@ -2499,13 +2658,15 @@ function mdTabs(){
 function mdDecorate(){
  const app=$('app'),main=$('mainContent');if(!app||!main)return;
  const signedIn=!!session()?.access_token,ready=signedIn&&!busy&&!loadError;
- document.documentElement.classList.add('md');
+ if(ready&&route==='account')mdLookControl(main);
+ if(mdClassic()){app.classList.remove('md-ready','md-scrolled');return}
  app.classList.toggle('md-ready',ready);
  app.classList.toggle('md-scrolled',($('screenViewport')?.scrollTop||0)>150);
  if(ready&&!main.querySelector('.md-stage'))mdStage(main);
  if(ready&&season&&!app.querySelector('.md-fab'))mdFab(app);
  mdTabs();
- if(mdLastRoute!==route){mdLastRoute=route;mdFabOpen=false;main.classList.add('md-enter')}
+ if(ready){mdLoadCandidates();mdInboxPaint()}
+ if(mdLastRoute!==route){mdLastRoute=route;mdFabOpen=false;if(route!=='office')mdRollStep=1;main.classList.add('md-enter')}
 }
 const mdBaseRender=render;
 render=function(){mdBaseRender();try{mdDecorate()}catch(e){console.error('Matchday layer',e)}};
