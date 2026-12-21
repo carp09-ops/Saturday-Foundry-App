@@ -132,3 +132,10 @@ test('empty league explains itself instead of drawing empty charts',()=>{
  assert.ok(out.includes('analytics opens with the first final')&&!out.includes('<svg'));
  assert.equal(w.eval('anHomeTile()'),'');
 });
+
+test('coach profile shows the program logo large in the Glass look (10.1.75)',()=>{
+ const md=read('assets/graphite/matchday.js'),css=read('assets/graphite/matchday.css');
+ assert.ok(md.includes("if(ready&&route==='coach')mdCoachFeature(main)"),'coach profile is decorated after render');
+ assert.ok(/\.coach-feature\.md-program \.mini-program \.team-logo:not\(\.football-art\)\{width:min\(150px,100%\)/.test(css),'logo is large, not the 21px chip');
+ assert.ok(read('assets/graphite/site.css').includes('.mini-program img{width:21px;height:21px}'),'Classic keeps its compact program link');
+});

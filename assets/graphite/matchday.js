@@ -195,6 +195,12 @@ function mdTabs(){
   nav.style.setProperty('--md-n',bs.length||1);nav.style.setProperty('--md-i',Math.max(i,0));nav.classList.toggle('md-none',i<0);
  });
 }
+/* Coach profile: the program block gets the Home treatment, a large logo on a team-colour wash. */
+function mdCoachFeature(main){
+ const card=main.querySelector('.coach-feature'),p=(model.programs||[]).find(p=>p.person_id===selectedCoach);
+ if(!card||!p||card.classList.contains('md-program'))return;
+ card.classList.add('md-program');card.style.setProperty('--c1',mdColors([p.team_id])[0]||'#c72d40');
+}
 function mdDecorate(){
  const app=$('app'),main=$('mainContent');if(!app||!main)return;
  const signedIn=!!session()?.access_token,ready=signedIn&&!busy&&!loadError;
@@ -203,6 +209,7 @@ function mdDecorate(){
  app.classList.toggle('md-ready',ready);
  app.classList.toggle('md-scrolled',($('screenViewport')?.scrollTop||0)>150);
  if(ready&&!main.querySelector('.md-stage'))mdStage(main);
+ if(ready&&route==='coach')mdCoachFeature(main);
  if(ready&&season&&!app.querySelector('.md-fab'))mdFab(app);
  mdTabs();
  if(ready){mdLoadCandidates();mdInboxPaint()}
