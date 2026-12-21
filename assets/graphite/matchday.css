@@ -61,7 +61,7 @@ html.md .md-stage{position:relative;overflow:hidden;margin:0 -18px 16px;min-heig
 html.md .md-stage.md-tall{min-height:440px}
 html.md .md-stage.md-duo{background:linear-gradient(115deg,var(--c1) 0%,var(--c1) 46%,var(--c2) 54%,var(--c2) 100%)}
 html.md .md-stage.md-trio{background:radial-gradient(ellipse 60% 70% at 0% 10%,var(--c2),transparent 70%),radial-gradient(ellipse 60% 70% at 100% 10%,var(--c3),transparent 70%),radial-gradient(ellipse 70% 80% at 50% 0%,var(--c1),transparent 75%),#0a0f1c}
-html.md .md-stage.md-brand{background:radial-gradient(ellipse 70% 80% at 80% 0%,#c72d40,transparent 70%),radial-gradient(ellipse 70% 70% at 0% 100%,#1f8f55aa,transparent 70%),#0a0f1c}
+html.md .md-stage.md-brand{background:radial-gradient(ellipse 70% 80% at 80% 0%,#e72275,transparent 70%),radial-gradient(ellipse 70% 70% at 0% 100%,#1f8f55aa,transparent 70%),#0a0f1c}
 html.md .md-art{position:absolute;inset:0;z-index:0}
 html.md .md-art::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,transparent 0 38px,rgba(255,255,255,.045) 38px 39px);mix-blend-mode:overlay}
 html.md .md-logo{position:absolute;display:block;transition:transform .5s var(--md-ease);will-change:transform}
@@ -218,7 +218,7 @@ html.md .md-menu .icon{width:20px;height:20px;color:#ffc4da}
 
 /* ---- Loading, sign-in ------------------------------------------------------------------- */
 html.md .loading{padding-top:120px;text-align:center}
-html.md .loading-logo{filter:drop-shadow(0 0 30px rgba(199,45,64,.7));animation:mdPulse 1.6s ease-in-out infinite}
+html.md .loading-logo{filter:drop-shadow(0 0 30px rgba(231,34,117,.7));animation:mdPulse 1.6s ease-in-out infinite}
 @keyframes mdPulse{50%{transform:scale(1.06);filter:drop-shadow(0 0 44px rgba(255,106,166,.9))}}
 html.md .site-app:not(.md-ready) .content{padding-top:84px}
 html.md .auth-content{background:none;border:0;box-shadow:none;padding-top:0!important}
@@ -416,3 +416,14 @@ html.md .md-inbox-row button,html.md .md-cand-acts :is(button,a){width:auto;marg
 html.md .md-cand-acts{align-items:center}
 html.md .office-list-row button{width:auto;flex:none;min-height:40px;padding:0 18px}
 .md-look{margin-top:26px}
+
+/* ---- Instant open: background refresh and offline notice (both looks) ----------------------------------- */
+@keyframes sfSpin{to{transform:rotate(360deg)}}
+.sf-refreshing .mast-refresh .icon{animation:sfSpin 1s linear infinite}
+.sf-stale .textlink{margin-left:6px;background:none;border:0;padding:0;font:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+html.md .sf-stale{margin:0 0 14px}
+@media (prefers-reduced-motion:reduce){.sf-refreshing .mast-refresh .icon{animation:none}}
+
+/* ---- Glass Pink brand marks. Classic keeps the crimson originals, which stay in the markup. ------------- */
+html.md img[src$="brand/foundry-shield.webp"]{content:url(assets/graphite/brand/foundry-shield-glass.webp)}
+html.md img[src$="brand/foundry-lockup.webp"]{content:url(assets/graphite/brand/foundry-lockup-glass.webp)}
