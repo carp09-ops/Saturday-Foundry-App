@@ -5,7 +5,7 @@ document.documentElement.classList.toggle('sf-standalone',sfStandaloneMode);
 const SITE_VERSION='__SF_VERSION__',SITE_BADGE='__SF_BADGE__';
 const BRAND_ASSET='assets/graphite/brand/';
 const WRITE_RPC=new Set(['claim_team','submit_game_result','claim_dynasty_invite','create_dynasty','create_my_schedule_game','create_my_schedule_bye','validate_h2h_result','set_dynasty_active_week','create_dynasty_invite','revoke_dynasty_invite','set_coach_stream','commissioner_change_coach_program','create_next_season_with_programs','release_team','create_heisman_award','delete_heisman_award','generate_dynasty_vegas_week','generate_dynasty_vegas_line']);
-const ALLOWED_RPC=new Set([...WRITE_RPC,'get_dynasty_coaches','get_dynasty_active_week','get_coach_career_stops','get_team_selection','get_schedule_team_options','get_h2h_results','get_dynasty_vegas','list_dynasty_invites','list_heisman_awards','get_coach_program_moves']);
+const ALLOWED_RPC=new Set([...WRITE_RPC,'push_subscribe','push_unsubscribe','get_dynasty_coaches','get_dynasty_active_week','get_coach_career_stops','get_team_selection','get_schedule_team_options','get_h2h_results','get_dynasty_vegas','list_dynasty_invites','list_heisman_awards','get_coach_program_moves']);
 let mutationPending=false,authMode='login',notice='',teamChoices=[],teamChoice=null,choiceQuery='',choiceConference='',choiceAvailable=true,resultDraft=null,gameOptions=[],h2hMeta={ready:false,results:[]},marketRows=[],marketStatus='idle',marketContext='',marketRequest=null,entryError='',marketAutoGenFor='',autoAdvanceFor='';
 for(const r of ['joinleague','createleague','selectteam','claimreview','result','resultreview','addgame','office','market','explore'])routes.add(r);
 const nativeReadingContent=content;
