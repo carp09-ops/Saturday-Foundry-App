@@ -427,3 +427,17 @@ html.md .sf-stale{margin:0 0 14px}
 /* ---- Glass Pink brand marks. Classic keeps the crimson originals, which stay in the markup. ------------- */
 html.md img[src$="brand/foundry-shield.webp"]{content:url(assets/graphite/brand/foundry-shield-glass.webp)}
 html.md img[src$="brand/foundry-lockup.webp"]{content:url(assets/graphite/brand/foundry-lockup-glass.webp)}
+
+/* ---- Alerts section in Account (both looks) -------------------------------------------------------------- */
+.sf-alerts{margin-top:26px}
+.sf-alerts .primary,.sf-alerts .secondary{width:100%;margin-top:12px}
+.sf-alert-row{display:flex;align-items:flex-start;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.sf-alert-row input{width:22px;height:22px;min-height:0;margin:2px 0 0;flex:none}
+.sf-alert-row span{display:grid;gap:2px}
+.sf-alert-row small{color:var(--muted)}
+
+/* ---- Watch: live check status line (both looks) ----------------------------------------------------------- */
+.sf-watch-check{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 0 12px;font-size:13px;color:var(--muted)}
+.sf-watch-check .textlink{flex:none;background:none;border:0;padding:6px 0;font:inherit;font-weight:700;color:var(--accent);cursor:pointer}
+.sf-watch-check .textlink:disabled{opacity:.5}
+html.md .sf-watch-check .textlink{color:var(--accent-strong)}

@@ -265,10 +265,13 @@ test('built Watch tab mounts Twitch after rotation and releases it on navigation
  a.w.ResizeObserver=class{constructor(fn){resize=fn}observe(){}disconnect(){disconnected=true}};
  a.w.go('watch');await tick();
  assert(a.w.document.querySelector('.watch-twitch-small'));
- assert.equal(a.w.document.querySelector('.watch-twitch iframe'),null);
+ const narrow=a.w.document.querySelector('.watch-twitch iframe');
+ assert(narrow,'portrait mounts a full-size player scaled to fit');
+ assert(narrow.closest('.watch-stage-scaled'));
  width=800;resize();
  const frame=a.w.document.querySelector('.watch-twitch iframe');
- assert(frame,'built render hook mounts the live player after rotation');
+ assert.equal(frame,narrow,'rotation keeps the same player');
+ assert.equal(frame.closest('.watch-stage-scaled'),null);
  assert.equal(new URL(frame.src).searchParams.get('parent'),'foundry.test');
  assert.equal(a.w.document.querySelector('.watch-twitch-small').hidden,true);
  a.w.go('home');
