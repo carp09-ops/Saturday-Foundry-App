@@ -38,12 +38,13 @@ function mdContext(){
   case'mycareer':case'selectteam':case'claimreview':case'addgame':return solo(myTeam());
   case'watch':{const live=(model.programs||[]).find(p=>p.person_id&&liveRowFor(p.person_id));if(live){const g=teamGames(live.team_id).find(g=>!g.is_bye&&num(g.week_number)===num(week));return {...(mdGame(g)||solo(live.team_id)),live:true}}return mdLeague()}
   case'standings':case'analysis':return solo(myTeam());
+  case'analytics':{if(anView==='coach')return solo(anTeamOf(anCoach));if(anView==='compare'){const t=anPair.map(p=>p&&anTeamOf(p)).filter(Boolean);if(t.length===2&&t[0]!==t[1])return {mode:'duo',teams:t,badge:'VS'}}return mdLeague()}
   case'rankings':{const p=typeof latestPoll==='function'?latestPoll():null;if(p){const top=[...p.entries()].sort((a,b)=>a[1]-b[1])[0];if(top){const t=(model.teams||[]).find(t=>String(t.id)===String(top[0]));if(t)return solo(t.id)}}return mdLeague()}
   case'leagues':case'joinleague':case'createleague':return {mode:'brand',teams:[]};
   default:return mdLeague()}
 }
 const MD_RAILS=[
- {routes:['standings','rankings','teams','analysis','intelligence'],tab:'standings',items:[['Standings','standings'],['Top 25','rankings'],['Teams','teams'],['Analysis','analysis'],['Power','intelligence']]},
+ {routes:['standings','rankings','teams','analytics','analysis','intelligence'],tab:'standings',items:[['Standings','standings'],['Top 25','rankings'],['Teams','teams'],['Analytics','analytics']]},
  {routes:['legacy','mycareer','trophies','records','rivalries','seasons'],tab:'legacy',items:[['League','legacy'],['My Career','mycareer'],['Trophies','trophies'],['Records','records'],['Rivalries','rivalries'],['Seasons','seasons']]}
 ];
 const MD_TAB_OF={team:'standings',coach:'legacy',career:'legacy',seasonarchive:'legacy',result:'scores',resultreview:'scores',addgame:'scores',stories:'home',article:'home',explore:'home',market:'home'};
@@ -182,7 +183,7 @@ function mdFab(app){
  const mine=myTeam(),mineGame=mine?teamGames(mine).find(g=>typeof scoreEntryAllowed==='function'&&scoreEntryAllowed(g)):null,items=[];
  if(mineGame)items.push(['Enter final score',`mdAct(()=>beginResult('${uid(mineGame.id)}'))`,'scores']);
  if(mine&&typeof activeSeason==='function'&&activeSeason()&&typeof openAddGame==='function')items.push(['Add a matchup','mdAct(()=>openAddGame())','scores']);
- items.push(['The Saturday report',"mdAct(()=>go('stories'))",'bell'],['Explore the Foundry',"mdAct(()=>go('explore'))",'search'],['Teams & coaches',"mdAct(()=>go('teams'))",'teams'],['My Career',"mdAct(()=>go('mycareer'))",'legacy']);
+ items.push(['Analytics',"mdAct(()=>go('analytics'))",'chart'],['The Saturday report',"mdAct(()=>go('stories'))",'bell'],['Explore the Foundry',"mdAct(()=>go('explore'))",'search'],['Teams & coaches',"mdAct(()=>go('teams'))",'teams'],['My Career',"mdAct(()=>go('mycareer'))",'legacy']);
  if(typeof canManage==='function'&&canManage())items.push(['League office',"mdAct(()=>go('office'))",'standings']);
  app.insertAdjacentHTML('beforeend',`<div class="md-menu${mdFabOpen?' open':''}" role="menu" aria-label="Quick actions">${items.filter(i=>routes.has(i[1].match(/go\('(\w+)'\)/)?.[1]||'home')).map(([n,a,i])=>`<button role="menuitem" onclick="${a}">${ico(i)}<span>${esc(n)}</span></button>`).join('')}</div><button class="md-fab${mdFabOpen?' open':''}" onclick="mdToggleFab()" aria-expanded="${mdFabOpen}" aria-label="Quick actions"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`);
 }
