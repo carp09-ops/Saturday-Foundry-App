@@ -11,7 +11,11 @@ test('intelligence page is routed and linked from explore', () => {
   assert(league.includes("'intelligence']"), 'Intelligence route should be registered');
   assert(league.includes("case'intelligence':return intelligencePage();"), 'Content should route to intelligence');
   assert(league.includes('function coachPower(') && league.includes('function coachLuck('), 'Power and luck builders should exist');
-  assert(read('assets/graphite/workflows.js').includes("row('League intelligence'"), 'Explore should link to intelligence');
+  // 10.1.74: Season analysis and League intelligence fold into Analytics; Explore links there and the old routes still open it.
+  assert(read('assets/graphite/workflows.js').includes("row('Analytics'"), 'Explore should link to Analytics');
+  const analytics = read('assets/graphite/analytics.js');
+  assert(analytics.includes("['analytics','analysis','intelligence'].includes(route)"), 'Old analysis and intelligence routes should open Analytics');
+  assert(analytics.includes('seasonPowerRankings()') && analytics.includes('coachPower('), 'Analytics should keep the power rankings and power index');
 });
 
 test('power index and luck index match the legacy formulas', () => {
