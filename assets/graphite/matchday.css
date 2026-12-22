@@ -448,3 +448,10 @@ html.md img[src$="brand/foundry-lockup.webp"]{content:url(assets/graphite/brand/
 .sf-watch-check .textlink{flex:none;background:none;border:0;padding:6px 0;font:inherit;font-weight:700;color:var(--accent);cursor:pointer}
 .sf-watch-check .textlink:disabled{opacity:.5}
 html.md .sf-watch-check .textlink{color:var(--accent-strong)}
+
+/* ---- Live score read from a stream (both looks) ---------------------------------------------------------- */
+.live-num{color:var(--accent)}
+.sf-live-score{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;margin:10px 0 14px;font-size:15px}
+.sf-live-score span{font-size:13px;color:var(--muted)}
+html.md .live-num{color:#ff8aa0}
+html.md .md-live-score{color:#ff8aa0;font-weight:800}

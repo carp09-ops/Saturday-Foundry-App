@@ -1,4 +1,5 @@
 import { runCapture } from '../../../score-capture/runner.mjs';
+import { checkVision, cleanKey } from '../../../score-capture/detector.mjs';
 // Saturday Foundry — stream live checker (Supabase Edge Function, Deno)
 //
 // Deploy as the function `stream-live-check` (see ../SETUP.md). It reads the
@@ -26,6 +27,8 @@ const SUPABASE_URL = Deno.env.get('SUPABASE_URL')!;
 const SERVICE_KEY = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const TWITCH_ID = Deno.env.get('TWITCH_CLIENT_ID') || '';
 const TWITCH_SECRET = Deno.env.get('TWITCH_SECRET') || '';
+const VISION_KEY = cleanKey(Deno.env.get('OPENAI_API_KEY'));
+const CAPTURE_ON = Deno.env.get('SCORE_CAPTURE_ENABLED') === 'true';
 
 const rest = (path: string, init: RequestInit = {}) =>
   fetch(`${SUPABASE_URL}/rest/v1/${path}`, {
@@ -165,7 +168,12 @@ function titleMatchesTeam(title: string | undefined, teamName?: string, abbr?: s
   return false;
 }
 
-Deno.serve(async () => {
+Deno.serve(async (req: Request) => {
+  // ?health=1 reports whether the score reader's saved key works. It sends no image and costs nothing.
+  if (new URL(req.url).searchParams.get('health') === '1') {
+    return Response.json({ ok: true, score_scan: await checkVision({ key: VISION_KEY, enabled: CAPTURE_ON }) });
+  }
+
   const channelsRes = await rest('v_stream_channels?select=dynasty_id,person_id,platform,stream_url,team_name,team_slug,abbreviation');
   if (!channelsRes.ok) {
     return Response.json(
@@ -245,7 +253,7 @@ Deno.serve(async () => {
   }
 
   let score_capture;
-  try { score_capture = await runCapture({rest,channels,key:Deno.env.get('OPENAI_API_KEY')||'',enabled:Deno.env.get('SCORE_CAPTURE_ENABLED')==='true'}); }
+  try { score_capture = await runCapture({rest,channels,key:VISION_KEY,enabled:CAPTURE_ON}); }
   catch { score_capture = {state:'error'}; }
   return Response.json({ ok: true, checked: channels.length, results, score_capture });
 });
