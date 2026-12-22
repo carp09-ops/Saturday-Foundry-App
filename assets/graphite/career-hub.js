@@ -79,7 +79,7 @@ async function loadMyCareer(force=false){
 function refreshVisibleCareer(){if(route==='mycareer'&&!document.hidden&&!busy&&!mutationPending){connectPersonalCareerLive();if(!$('detailSheet')?.open)loadMyCareer()}else if(document.hidden)stopPersonalCareerLive()}
 const careerBaseContent=content,careerBaseLegacy=legacy,careerBaseCoach=coach,careerBaseAccount=account,careerBaseNav=navSection,careerBaseRender=render;
 content=function(){return route==='mycareer'?title('Your all-time legacy','My Career','Every league. Every edition.')+'<div id="careerHubRoot">'+careerHubMarkup()+'</div>':careerBaseContent()};
-legacy=function(){return title('Your coaching story','Legacy')+`<button class="career-entry" onclick="go('mycareer')"><span><span class="eyebrow">YOUR ALL-TIME LEGACY</span><strong>My Career</strong><small>Every program, trophy and game edition.</small></span>${ico('arrow')}</button>`+careerBaseLegacy().replace(title(dynasty.name,'Legacy'),'')};
+legacy=function(){const entry=`<button class="career-entry" onclick="go('mycareer')"><span><span class="eyebrow">YOUR ALL-TIME LEGACY</span><strong>My Career</strong><small>Every program, trophy and game edition.</small></span>${ico('arrow')}</button>`;return title('Your coaching story','Legacy')+careerBaseLegacy().replace(title(dynasty.name,'Legacy'),'').replace('<!--career-entry-->',entry)};
 coach=function(){return careerBaseCoach()+(selectedCoach===myCoach()?row('My all-time career','Your records across every league and game edition',`onclick="go('mycareer')"`):'')};
 account=function(){return careerBaseAccount()+row('My Career','Every league. Every edition.',`onclick="go('mycareer')"`)};
 navSection=function(){return route==='mycareer'?'legacy':careerBaseNav()};

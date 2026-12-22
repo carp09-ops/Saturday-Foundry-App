@@ -7,7 +7,7 @@ Distinct art roles replace repeated helmet imagery:
 - Account: silver whistle and crimson lanyard (`assets/graphite/art/account-whistle.webp`).
 - Coach without an original card, or a failed original-card request: sideline headset (`assets/graphite/art/coach-headset.webp`).
 - League chooser and small story thumbnails: stadium (`assets/graphite/art/league-stadium.webp`).
-- Legacy banner: gold football trophy in a graphite gallery (`assets/graphite/art/legacy-room.webp`).
+- Legacy: the rendered throne (`assets/graphite/brand/throne.webp`), with the reigning champion's logo on its medallion or left empty (10.1.78).
 - Missing school logo: existing neutral helmet, with the school name still provided in text.
 
 Original transparent trophy artwork is preserved and displayed on graphite backgrounds with restrained gold framing. Trophy labels and recorded honors remain data-driven. Existing stadium/tunnel story and login photography remains in place.

@@ -40,6 +40,7 @@ function mdContext(){
   case'standings':case'analysis':return solo(myTeam());
   case'analytics':{if(anView==='coach')return solo(anTeamOf(anCoach));if(anView==='compare'){const t=anPair.map(p=>p&&anTeamOf(p)).filter(Boolean);if(t.length===2&&t[0]!==t[1])return {mode:'duo',teams:t,badge:'VS'}}return mdLeague()}
   case'rankings':{const p=typeof latestPoll==='function'?latestPoll():null;if(p){const top=[...p.entries()].sort((a,b)=>a[1]-b[1])[0];if(top){const t=(model.teams||[]).find(t=>String(t.id)===String(top[0]));if(t)return solo(t.id)}}return mdLeague()}
+  case'legacy':{const t=throneState();return {mode:'throne',teams:t.held&&t.teamId?[t.teamId]:[]}}
   case'leagues':case'joinleague':case'createleague':return {mode:'brand',teams:[]};
   default:return mdLeague()}
 }
@@ -67,7 +68,7 @@ function mdStage(main){
  const cols=mdColors(ctx.teams);
  stage.className=`md-stage md-${ctx.mode}${route==='home'?' md-tall':''}`;
  stage.style.setProperty('--c1',cols[0]||'#c72d40');stage.style.setProperty('--c2',cols[1]||cols[0]||'#1f8f55');stage.style.setProperty('--c3',cols[2]||cols[1]||cols[0]||'#5b3fd0');
- const art=ctx.mode==='brand'?`<img class="md-brandmark" src="${BRAND_ASSET}foundry-shield.webp" alt="">`:ctx.teams.map((id,i)=>`<span class="md-logo md-l${i+1}">${logo(id)}</span>`).join('')+(ctx.mode==='duo'&&ctx.badge?`<span class="md-vs">${esc(ctx.badge==='FINAL'?'F':ctx.badge)}</span>`:'');
+ const art=ctx.mode==='throne'?'':ctx.mode==='brand'?`<img class="md-brandmark" src="${BRAND_ASSET}foundry-shield.webp" alt="">`:ctx.teams.map((id,i)=>`<span class="md-logo md-l${i+1}">${logo(id)}</span>`).join('')+(ctx.mode==='duo'&&ctx.badge?`<span class="md-vs">${esc(ctx.badge==='FINAL'?'F':ctx.badge)}</span>`:'');
  stage.innerHTML=`<div class="md-art" aria-hidden="true">${art}</div><div class="md-fade" aria-hidden="true"></div><div class="md-copy"></div>`;
  const copy=stage.querySelector('.md-copy');
  // The page's own eyebrow, title and intro move into the stage so every screen keeps its words.
@@ -80,6 +81,9 @@ function mdStage(main){
  const home=route==='home'?mdHomeHeadline(ctx):'';
  if(home){copy.insertAdjacentHTML('beforeend',home);lead.forEach(el=>{el.classList.add('md-quiet');copy.appendChild(el)})}
  else lead.forEach(el=>copy.appendChild(el));
+ // Legacy: the throne is the stage. Its scene and words move up from the page body.
+ const throne=ctx.mode==='throne'?main.querySelector(':scope > .throne-card'):null;
+ if(throne){stage.classList.toggle('vacant',!ctx.teams.length);stage.querySelector('.md-art').append(...throne.querySelector('.throne-scene').childNodes);lead.forEach(el=>el.classList.add('md-quiet'));copy.append(throne.querySelector('.throne-copy'));throne.remove()}
  const chips=mdChips(ctx);if(chips)copy.insertAdjacentHTML('beforeend',`<div class="md-chips">${chips}</div>`);
  const pick=main.querySelector(':scope > .welcome-line');if(pick){pick.classList.add('md-pick');copy.appendChild(pick)}
  const crumb=main.querySelector(':scope > .crumb');if(crumb){crumb.classList.add('md-crumb');stage.appendChild(crumb)}

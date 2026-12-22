@@ -106,7 +106,7 @@ html.md .md-rail button{flex:1 0 auto;min-height:38px;padding:0 14px;border:0;bo
 html.md .md-rail button.on{color:#fff;background:var(--md-lens);box-shadow:var(--md-lens-rim)}
 
 /* ---- Panels: every card is glass ------------------------------------------- */
-html.md :is(.sports-card,.career-entry,.tier-card,.drought-row,.ms-card,.throne-card,.market-card,.story-card,.league-choice,.program-choice,.coach-feature,.watch-stage,.watch-stand,.recent-row,.winprob,.broadcast-panel,.join-callout,.editor-story,.career-chapter,.career-trophy,.foundry-award-group,.team-directory-row,.home-bye,.week-progress,.champ-banner,.tablewrap,.info-strip,.statline,.rating-strip,.series-row,.claim-hero,.report-brief,.career-stats,.career-identity,.coach-mini,.office-list-row){
+html.md :is(.sports-card,.career-entry,.tier-card,.drought-card,.ms-card,.chase,.reigns,.market-card,.story-card,.league-choice,.program-choice,.coach-feature,.watch-stage,.watch-stand,.recent-row,.winprob,.broadcast-panel,.join-callout,.editor-story,.career-chapter,.career-trophy,.foundry-award-group,.team-directory-row,.home-bye,.week-progress,.champ-banner,.tablewrap,.info-strip,.statline,.rating-strip,.series-row,.claim-hero,.report-brief,.career-stats,.career-identity,.coach-mini,.office-list-row){
  background:var(--md-tile)!important;border:0!important;border-radius:var(--md-r);box-shadow:var(--md-rim);color:#fff}
 html.md .sports-card{overflow:hidden}
 html.md :is(.sports-card,.market-card,.story-card,.league-choice,.program-choice,.recent-row,.team-directory-row,.career-trophy,.row){transition:transform .22s var(--md-ease),box-shadow .2s}
@@ -174,12 +174,6 @@ html.md .compact-form{background:var(--md-tile);border:0;border-radius:var(--md-
 html.md .ms-bar,html.md .winprob-bar,html.md .tier-bar{background:rgba(255,255,255,.11);border-radius:30px;box-shadow:inset 0 1px 2px rgba(0,0,0,.4);overflow:hidden}
 html.md .ms-bar i{background:linear-gradient(90deg,#ff6aa6,#ffc2d9);border-radius:30px;box-shadow:0 0 12px rgba(255,106,166,.6)}
 html.md .week-progress i,html.md .week-progress span{border-radius:30px}
-html.md .throne-card{background:radial-gradient(ellipse 90% 70% at 0 0,rgba(255,210,133,.42),transparent 65%),var(--md-tile)!important;text-align:center}
-html.md .throne-crown,html.md .throne-mini,html.md .champion-crown{color:var(--md-gold)}
-html.md .throne-num{font-weight:760;letter-spacing:-.06em;color:#fff}
-html.md .throne-label{color:#ffe1b8;letter-spacing:.12em}
-html.md .tier-rank{color:#ffd0e3}
-html.md .legacy-hero{border-radius:var(--md-r);box-shadow:var(--md-rim);opacity:.92}
 html.md :is(.trophygrid,.honors-strip,.career-trophy-grid) button{background:var(--md-tile);border:0;border-radius:var(--md-r);box-shadow:var(--md-rim);color:#fff;transition:transform .22s var(--md-ease)}
 html.md .trophy-final{color:var(--md-gold)}
 html.md .cfp-shell{background:var(--md-tile);border:0;border-radius:var(--md-r);box-shadow:var(--md-rim)}
@@ -280,13 +274,11 @@ html.md .match-team>span{flex-wrap:nowrap}
 html.md .match-team .loser{color:rgba(255,255,255,.5)}
 html.md :is(.archive-banner span,.dynasty-line-values>span,.dynasty-line-detail,.line-empty,.team-rec,.winprob-side span,.last5-row span:first-child,.report-brief small,.matchup-copy p,.matchup-copy>small,.report-edition,.report-copy p,.report-score>small,.report-status small,.editor-story>small,.career-refresh,.career-team-list small,.career-journey small,.chapter-record small,.career-result-count,.career-trophy small,.career-titles span,.career-editions p,.career-stats span,.career-loading,.career-count,.career-facts span,.week-progress span,.bracket-game-head,.foundry-trophy-count,.foundry-award-group summary small){color:var(--muted)}
 html.md :is(.dynasty-line-values strong,.league-choice .league-team-name,.career-trophy,.report-number small,.kick-cell,.broadcast-channel){color:#fff}
-html.md :is(.report-link,.brief-mark>strong,.career-refresh button,.career-jumps button,.career-move,.dynasty-line-head,.trend.new,.bracket-rank,.throne-card span){color:var(--accent-strong)}
-html.md .tier-id em{color:var(--md-gold)}
+html.md :is(.report-link,.brief-mark>strong,.career-refresh button,.career-jumps button,.career-move,.dynasty-line-head,.trend.new,.bracket-rank){color:var(--accent-strong)}
 html.md :is(.tier-stats .pos,.success,.trend.up){color:#8ef0cf}
 html.md .trend.down{color:#ffa3c6}
 html.md :is(.report-feature,.report-matchup,.career-titles,.career-editions article,.career-chapter,.career-trophy,.career-stats,.bracket-game,.office-list-row,.cfp-match,.cfp-pending){background:var(--md-tile);border:0;border-radius:18px;box-shadow:var(--md-rim)}
 html.md :is(.report-brief,.report-status,.report-status>button,.report-score,.editor-story,.career-jumps,.career-team-list li,.career-journey li,.career-facts li,.career-chapter>header,.last5-row,.career-titles>div+div,.dynasty-line){border-color:var(--line)}
-html.md :is(.drought-row.league,.ms-card.league){background:linear-gradient(160deg,rgba(255,106,166,.26),rgba(255,255,255,.05))!important}
 html.md .table tr:hover td{background:rgba(255,255,255,.07)}
 html.md .primary:disabled{background:rgba(255,255,255,.16);box-shadow:none}
 html.md .donut-away{stroke:rgba(255,255,255,.24)}

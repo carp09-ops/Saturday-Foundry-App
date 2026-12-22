@@ -8,7 +8,7 @@ const read = p => fs.readFileSync(path.join(root, p), 'utf8');
 
 test('rankings show ESPN-style movement versus the previous recorded poll', () => {
   const league = read('assets/graphite/league.js');
-  const src = league.slice(league.indexOf('function rankings('), league.indexOf('const TIER_LABELS'));
+  const src = league.slice(league.indexOf('function rankings('), league.indexOf('function gamePage('));
   const dom = new JSDOM('<!doctype html><body></body>', { runScripts: 'outside-only' });
   const w = dom.window;
   w.eval(`
