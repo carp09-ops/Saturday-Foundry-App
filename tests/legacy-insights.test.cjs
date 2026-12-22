@@ -14,7 +14,7 @@ function page(over={}){
   titleFinals:[{season_id:S[3],team_id:ARMY,opponent_team_id:MIA,points_for:50,points_against:17},{season_id:S[2],team_id:ARMY,opponent_team_id:TTU,points_for:20,points_against:34}],
   history:[{game_type:'national_championship',season_id:S[2],season_number:2,person_id:PETE,team_id:ARMY,points_for:20,points_against:34,opponent_team:'Texas Tech'}],
   teams:[{id:ARMY,name:'Army'},{id:TTU,name:'Texas Tech'},{id:MIA,name:'Miami'}],programs:[],...over};
- const ctx=vm.createContext({model,dynasty:{name:'Test'},BRAND_ASSET:'b/',esc:v=>String(v??''),uid:x=>x,logo:(i,n)=>`<img alt="${n}">`,leagueBadge:()=>'<img>',teamData:i=>model.teams.find(t=>t.id===i)||{},section:t=>`<h2>${t}</h2>`,title:(a,b)=>`<h1>${b}</h1>`,empty:t=>t,ico:()=>'',trophyImage:()=>'',trophyName:t=>t.name,trophyFinalMarkup:()=>'',isBowlHonor:t=>/bowl/.test(t.type),recordCoachName:i=>model.career.find(c=>c.person_id===i)?.coach_name||'Coach'});
+ const ctx=vm.createContext({model,dynasty:{name:'Test'},BRAND_ASSET:'b/',esc:v=>String(v??''),uid:x=>x,logo:(i,n)=>`<img alt="${n}">`,leagueBadge:()=>'<img>',teamData:i=>model.teams.find(t=>t.id===i)||{},section:t=>`<h2>${t}</h2>`,title:(a,b)=>`<h1>${b}</h1>`,empty:t=>t,ico:()=>'',trophyImage:()=>'',fallbackArt:()=>'<img src="football">',trophyName:t=>t.name,trophyFinalMarkup:()=>'',isBowlHonor:t=>/bowl/.test(t.type),recordCoachName:i=>model.career.find(c=>c.person_id===i)?.coach_name||'Coach'});
  vm.runInContext(read('assets/graphite/legacy.js'),ctx);return {ctx,html:ctx.legacy()};
 }
 test('Legacy keeps every section and every stat it had before the redesign',()=>{
@@ -46,4 +46,12 @@ test('a brand new league and a title game without a score are handled',()=>{
  assert(fresh.includes('The throne awaits'));assert(!/undefined|NaN|null/.test(fresh));
  const blank=page({trophies:[],history:[],titleFinals:[{season_id:S[3],team_id:null,opponent_team_id:null,points_for:null,points_against:null}]}).html;
  assert(blank.includes('No title game on record'));assert(!/undefined|NaN/.test(blank));
+});
+test('a final saved without home and away sides still shows, from the coach\'s own game log',()=>{
+ const {html}=page({trophies:[],titleFinals:[{season_id:S[3],team_id:null,opponent_team_id:null,points_for:null,points_against:null}],history:[{game_type:'national_championship',season_id:S[3],season_number:3,person_id:COREY,team_id:ARMY,team_name:'Army',points_for:24,points_against:45,opponent_team_id:TTU,opponent_team:'Texas Tech'}]});
+ assert(html.includes("45–24 over Corey's Army"));assert(html.includes('Fell in the Season 3 final, 45–24 to Texas Tech'));
+});
+test('a bowl trophy without its own artwork gets the football, and lights the bowl rung',()=>{
+ const {ctx,html}=page({trophies:[{id:id(50),type:'bowl_championship',name:'Bowl Game',season_number:2,season_id:S[2],person_id:COREY,coach_name:'Corey'}]});
+ assert(html.includes('<img src="football">'));assert.equal(ctx.chaseRows().find(r=>r.c.coach_name==='Corey').rungs[1],true);
 });
