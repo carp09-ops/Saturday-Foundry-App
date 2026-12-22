@@ -1,0 +1,22 @@
+const {test}=require('node:test'),assert=require('node:assert/strict'),fs=require('node:fs');
+const {PGlite}=require('@electric-sql/pglite');
+test('bowl wins earn trophies; losses, campus playoff games and duplicates do not',async()=>{
+ const db=new PGlite(),q=async s=>(await db.query(s)).rows;
+ await db.exec(`create role anon;create role authenticated;create schema private;
+ create type game_type as enum('regular_season','conference_championship','bowl','playoff','national_championship');create type game_status as enum('scheduled','completed');create type award_type as enum('national_championship','conference_championship','bowl_championship');
+ create table people(id uuid primary key,display_name text);create table teams(id uuid primary key,name text,conference text);
+ create table games(id uuid primary key,dynasty_id uuid,season_id uuid,game_type game_type,status game_status,event_name text,week_label text,created_at timestamptz default now());
+ create table game_participants(id uuid primary key default gen_random_uuid(),game_id uuid,team_id uuid,person_id uuid,season_program_id uuid,result char(1),is_primary bool default true,created_at timestamptz default now());
+ create table awards(id uuid primary key default gen_random_uuid(),dynasty_id uuid,season_id uuid,type award_type,name text,program_id uuid,person_id uuid,recipient_name text,metadata jsonb default '{}');`);
+ const u=n=>`'00000000-0000-4000-8000-${String(n).padStart(12,'0')}'`;
+ await db.exec(`insert into people values(${u(1)},'Corey');insert into teams values(${u(2)},'UConn','American');insert into awards(dynasty_id,season_id,type,name,person_id) values(${u(9)},${u(8)},'bowl_championship','Alamo Bowl',${u(1)});`);
+ let n=20;const game=async(type,event,label,result,status='completed')=>{const g=u(n++);await db.exec(`insert into games(id,dynasty_id,season_id,game_type,status,event_name,week_label) values(${g},${u(9)},${u(8)},'${type}','${status}','${event}','${label}');insert into game_participants(game_id,team_id,person_id,season_program_id,result) values(${g},${u(2)},${u(1)},${u(7)},'${result}')`);return g};
+ await game('bowl','Alamo Bowl','Week 16','W');await game('bowl','Fenway Bowl','Bowl Week 1','W');await game('playoff','Cotton Bowl — CFP Quarterfinal','CFP','W');await game('playoff','CFP First Round','Bowl Week 1','W');await game('bowl','Sun Bowl','Bowl','L');await game('bowl','Bowl Game','Rate Bowl','W');await game('bowl','Holiday Bowl','Bowl','W','scheduled');
+ await db.exec(fs.readFileSync('supabase/migrations/20261222213000_bowl_trophies.sql','utf8'));
+ const names=async()=>(await q('select name from awards order by name')).map(r=>r.name);
+ assert.deepEqual(await names(),['Alamo Bowl','Cotton Bowl','Fenway Bowl','Rate Bowl']);
+ const title=await game('playoff','National Championship','CFP','W');await q(`select private.sync_championship_award_from_game(${title})`);
+ assert.equal((await q("select type::text t from awards where name='National Championship'"))[0].t,'national_championship');
+ await db.exec("update game_participants set result='L' where game_id=(select id from games where event_name='Fenway Bowl')");await q("select private.sync_championship_award_from_game(id) from games where event_name='Fenway Bowl'");
+ assert(!(await names()).includes('Fenway Bowl'),'a corrected result takes the trophy back');await db.close();
+});

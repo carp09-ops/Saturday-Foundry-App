@@ -17,7 +17,12 @@ function legacyTeamId(name){return (model.teams||[]).find(t=>t.name===name)?.id|
 /* The recorded title game for a season, or null when it has no score. */
 function legacyFinal(seasonId){
  const f=(model.titleFinals||[]).find(g=>g.season_id===seasonId);
- if(!f||f.points_for==null||f.points_against==null||Number(f.points_for)===Number(f.points_against))return null;
+ if(!f||f.points_for==null||f.points_against==null||Number(f.points_for)===Number(f.points_against)){
+  // Early seasons were saved without home and away sides; the coach's own game log still has the final.
+  const g=(model.history||[]).find(g=>g.game_type==='national_championship'&&g.season_id===seasonId&&g.points_for!=null&&g.points_against!=null&&Number(g.points_for)!==Number(g.points_against));
+  if(!g)return null;const won=Number(g.points_for)>Number(g.points_against),me={id:g.team_id,name:g.team_name},them={id:g.opponent_team_id,name:g.opponent_team},w=won?me:them,l=won?them:me;
+  return {loserCoach:!won&&g.person_id?recordCoachName(g.person_id):'',winId:w.id,loseId:l.id,winner:w.name||'Champion',loser:l.name||'',hi:Math.max(Number(g.points_for),Number(g.points_against)),lo:Math.min(Number(g.points_for),Number(g.points_against))};
+ }
  const home=Number(f.points_for)>Number(f.points_against),win=home?f.team_id:f.opponent_team_id,lose=home?f.opponent_team_id:f.team_id;
  const ours=(model.history||[]).find(g=>g.game_type==='national_championship'&&g.season_id===seasonId&&g.person_id&&g.team_id===lose);
  return {loserCoach:ours?recordCoachName(ours.person_id):'',winId:win,loseId:lose,winner:teamData(win)?.name||'Champion',loser:teamData(lose)?.name||'',hi:Math.max(Number(f.points_for),Number(f.points_against)),lo:Math.min(Number(f.points_for),Number(f.points_against))};
@@ -70,7 +75,7 @@ function chaseHTML(){
 }
 const honorWeight=t=>isNattyT(t)?0:isConfT(t)?1:isHeismanT(t)?2:3;
 function shelfHTML(items){
- return `<div class="shelf" tabindex="0" role="group" aria-label="Trophies">${items.slice(0,8).map(t=>`<button class="shelf-item${isNattyT(t)?' crown':''}" onclick="showHonor('${uid(t.id)}')"><span class="shelf-case">${trophyImage(t)}</span><strong>${esc(trophyName(t))}</strong><small>S${esc(t.season_number)} · ${esc(t.coach_name||t.recipient_name||t.team_name||'')}</small>${trophyFinalMarkup(t)}</button>`).join('')}</div>`;
+ return `<div class="shelf" tabindex="0" role="group" aria-label="Trophies">${items.slice(0,8).map(t=>`<button class="shelf-item${isNattyT(t)?' crown':''}" onclick="showHonor('${uid(t.id)}')"><span class="shelf-case">${trophyImage(t)||fallbackArt()}</span><strong>${esc(trophyName(t))}</strong><small>S${esc(t.season_number)} · ${esc(t.coach_name||t.recipient_name||t.team_name||'')}</small>${trophyFinalMarkup(t)}</button>`).join('')}</div>`;
 }
 function trophyRoomHTML(){
  const all=(model.trophies||[]).filter(t=>!isBowlHonor(t)).sort((a,b)=>honorWeight(a)-honorWeight(b)||Number(b.season_number)-Number(a.season_number)),bowls=(model.trophies||[]).filter(isBowlHonor);
