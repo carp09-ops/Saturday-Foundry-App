@@ -26,7 +26,7 @@ test('projected TV networks render ESPN-style from the source tree', () => {
   assert.equal(w.kickoff({ network: 'Not shown in screenshot', final: true, overtime: false }), 'FINAL');
   // The card tag shows the channel name alone — no Projected TV prefix.
   const tag = w.broadcastTag({ projected_network: 'Big Ten Network' });
-  assert(tag.includes('broadcast-channel') && tag.includes('>Big Ten Network<'), 'Tag is the bare channel name in a pill');
+  assert(tag.includes('broadcast-channel') && tag.includes('>BTN<') && tag.includes('title="Big Ten Network ·'), 'Tag is the short on-air name in a pill, with the full name on hover');
   assert(!tag.includes('Projected TV'), 'No Projected TV prefix on cards');
   // The game page panel shows category + channel with the estimate disclosure.
   const panel = w.broadcastPanel({ network: 'National broadcast (network unspecified)', projected_network: 'ABC' });

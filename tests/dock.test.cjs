@@ -27,3 +27,13 @@ test('load screen footer rests low and the card right column has air',()=>{
   const resp=fs.readFileSync('assets/graphite/responsive.css','utf8');
   assert.ok(resp.includes('grid-template-columns:30px 1fr 128px'),'the phone layer carries the fixed track');
 });
+
+test('Glass cards keep records in one column and crowned logos in line (10.1.77)',()=>{
+  const md=fs.readFileSync('assets/graphite/matchday.css','utf8'),site=fs.readFileSync('assets/graphite/site.css','utf8'),resp=fs.readFileSync('assets/graphite/responsive.css','utf8');
+  // A per-row auto track is what let the kickoff time push only the away record out of line.
+  assert.ok(!/\.match-team\{[^}]*minmax\(0,1fr\) auto/.test(md),'no row sizes its own right-hand column');
+  assert.ok(md.includes('html.md .match-open>.match-team{grid-column:1/-1;grid-template-columns:subgrid}'),'both rows share the same columns');
+  assert.ok(site.includes('.match-team>:first-child{justify-self:start}'),'every logo starts on the same line, crowned or not');
+  assert.ok(/\.champion-crown\{position:absolute;/.test(resp),'the crown takes up no room in the row');
+  assert.ok(fs.existsSync('assets/graphite/brand/champion-crown.webp'),'the crown artwork ships with the app');
+});
