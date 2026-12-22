@@ -51,7 +51,7 @@ const MD_TAB_OF={team:'standings',coach:'legacy',career:'legacy',seasonarchive:'
 function mdRail(){const r=MD_RAILS.find(r=>r.routes.includes(route));if(!r)return '';return `<nav class="md-rail" aria-label="Section">${r.items.filter(([,to])=>routes.has(to)).map(([n,to])=>`<button class="${route===to?'on':''}" ${route===to?'aria-current="page"':''} onclick="go('${to}')">${esc(n)}</button>`).join('')}</nav>`}
 function mdChips(ctx){
  const g=ctx.game,out=[];
- if(g){const ra=record(g.awayId),rh=record(g.homeId);if(route!=='home')out.push(esc(g.week_label||'Week '+g.week_number));if(ra.gp||rh.gp)out.push(esc(`${ra.w}–${ra.l} · ${rh.w}–${rh.l}`));if(g.projected_network)out.push(esc(g.projected_network));if(g.final&&g.overtime)out.push('OT')}
+ if(g){const ra=record(g.awayId),rh=record(g.homeId);if(route!=='home')out.push(esc(g.week_label||'Week '+g.week_number));if(ra.gp||rh.gp)out.push(esc(`${ra.w}–${ra.l} · ${rh.w}–${rh.l}`));if(g.projected_network)out.push(esc(g.projected_network));if(g.final&&g.overtime)out.push('OT');const lv=liveScoreFor(g);if(lv)out.push(`<span class="md-live-score">● ${esc(lv.away_score)}–${esc(lv.home_score)}${livePeriod(lv)?' · '+esc(livePeriod(lv)):''}</span>`)}
  else if(ctx.mode==='solo'){const t=ctx.teams[0],r=record(t),p=program(t),nm=route==='team'?'':(teamData(t)?.name||'')+' ';if(r.gp)out.push(esc(`${nm}${r.w}–${r.l}`));if(p?.conference)out.push(esc(p.conference));if(p?.coach_name)out.push(esc('Coach '+p.coach_name))}
  return out.map(c=>`<span class="md-chip">${c}</span>`).join('')+(ctx.live?'<span class="md-chip md-live">● Live</span>':'');
 }

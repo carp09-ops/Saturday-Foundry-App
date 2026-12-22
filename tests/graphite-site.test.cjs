@@ -279,3 +279,24 @@ test('built Watch tab mounts Twitch after rotation and releases it on navigation
  assert.equal(disconnected,true);
  assert.deepEqual(a.errors,[]);
 });
+
+test('a live score from a stream shows on cards, the matchup header and Watch, and never replaces a final',async t=>{
+ let scores=[{game_id:GAME,away_score:24,home_score:17,period:'Q3',clock:'5:12',captured_at:new Date(Date.now()-3*60000).toISOString()}],isLive=true,asked=0;
+ const reply=v=>({ok:true,text:async()=>JSON.stringify(v)});
+ const a=await app({coachStreams:[{person_id:ME,coach_name:'Corey',current_season_id:S,current_team_id:OWN,current_team_name:'UConn',stream_platform:'youtube',stream_url:'https://www.youtube.com/@corey'}],intercept:({name})=>name==='v_coach_live'?reply([{person_id:ME,coach_name:'Corey',is_live:isLive,live_url:'https://www.youtube.com/watch?v=mA-WFu7T6cs'}]):name==='stream_live_scores'?(asked++,reply(scores)):null});
+ t.after(()=>a.w.close());const g=a.w.eval(`games().find(g=>g.id==='${GAME}')`);
+ a.w.eval(`week=${g.week_number}`);a.w.go('scores');
+ const nums=()=>[...a.w.document.querySelectorAll('.live-num')].map(e=>e.textContent);
+ assert.deepEqual(nums().slice(0,2),['24','17'],'away score first, matching the card order');
+ assert.match(a.w.document.querySelector('.live-chip').textContent,/LIVE · Q3 5:12/);assert.match(visible(a.w),/Stream score · 3 min ago/);
+ scores=[{...scores[0],home_score:24,clock:'1:02'}];await a.w.liveScoreTick();assert.deepEqual(nums().slice(0,2),['24','24'],'the next reading appears without reopening the app');
+ a.w.go('watch');await tick();const box=a.w.document.querySelector('.sf-live-score'),frame=a.w.document.querySelector('.watch-stage iframe');
+ assert(box&&frame);assert.match(box.textContent,/24.*24/);
+ scores=[{...scores[0],away_score:31}];await a.w.liveScoreTick();assert.match(a.w.document.querySelector('.sf-live-score').textContent,/31/);
+ assert.equal(a.w.document.querySelector('.watch-stage iframe'),frame,'updating the score never restarts the video');
+ scores=[{...scores[0],captured_at:new Date(Date.now()-21*60000).toISOString()}];await a.w.liveScoreTick();assert.equal(a.w.document.querySelector('.sf-live-score'),null,'an old reading is not shown');
+ scores=[{...scores[0],captured_at:new Date().toISOString()}];await a.w.eval("readLive(dynasty.dynasty_id)");
+ assert.equal(a.w.eval(`liveScoreFor({...games().find(g=>g.id==='${GAME}'),final:true})`),null,'a final always wins');
+ isLive=false;const before=asked;a.w.go('scores');await a.w.liveScoreTick();assert.equal(nums().length,0);assert.equal(asked,before,'scores are not requested when nobody is live');
+ assert.deepEqual(a.errors,[]);
+});
