@@ -264,7 +264,17 @@ html.md .md-dup{display:none}
 html.md .md-pick{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 0;padding:0;border:0;order:9}
 html.md .md-pick button{display:inline-flex;align-items:center;gap:4px;min-height:34px;padding:0 13px;border:0;border-radius:30px;color:#fff;font:600 12.5px/1 Geist,sans-serif;background:var(--md-lens);box-shadow:var(--md-lens-rim);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
 html.md .md-pick .icon{width:14px;height:14px}
-html.md .match-team{grid-template-columns:34px minmax(0,1fr) auto}
+/* Card columns: logo, name, record, then time/score/channel. Both rows share one set of tracks, so a
+   kickoff time on one row can never push that row's record out of line with the other. */
+html.md .match-team{grid-template-columns:34px minmax(0,1fr) 84px}
+@supports (grid-template-columns:subgrid){
+ html.md .match-open{display:grid;grid-template-columns:34px minmax(0,1fr) auto;column-gap:10px}
+ html.md .match-open>.match-team{grid-column:1/-1;grid-template-columns:subgrid}
+}
+html.md .match-team .team-rec{font-variant-numeric:tabular-nums;text-align:right}
+html.md .match-open>.match-team{padding-block:8px}
+html.md .match-team .kick-cell.net{display:block;max-width:92px;white-space:normal}
+@media(max-width:340px){html.md .match-team>span{gap:5px}}
 html.md .match-team .team-rec{white-space:nowrap;font-weight:520}
 html.md .match-team>span{flex-wrap:nowrap}
 html.md .match-team .loser{color:rgba(255,255,255,.5)}

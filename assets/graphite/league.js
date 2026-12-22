@@ -81,8 +81,11 @@ function broadcastCategory(g){
  if(value.startsWith('Conference/secondary'))return 'Conference / secondary';
  return value||'Not specified';
 }
+// Cards use the short on-air names so the tag fits its column; the matchup page keeps the full name.
+const NETWORK_SHORT={'CBS Sports Network':'CBSSN','Big Ten Network':'BTN','SEC Network':'SECN','SEC Network+':'SECN+','ACC Network':'ACCN','USA Network':'USA'};
 function broadcastTag(g){
- return g?.projected_network?'<span class="broadcast-channel" title="Estimated channel for this simulated season">'+esc(g.projected_network)+'</span>':'';
+ const n=g?.projected_network;
+ return n?'<span class="broadcast-channel" title="'+esc(n)+' · estimated channel for this simulated season">'+esc(NETWORK_SHORT[n]||n)+'</span>':'';
 }
 function broadcastPanel(g){
  if(!g?.projected_network)return '';
