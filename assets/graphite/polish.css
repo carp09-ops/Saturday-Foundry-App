@@ -102,10 +102,8 @@ html.md .bottomnav{background:rgba(20,28,46,.96)!important}
 @media(max-width:899px){
  html.md .bottomnav:not(:last-child){right:78px}
  html.md .md-fab{right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:60px;height:60px}
- html.md .md-menu{right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}
  html.sf-standalone.md .bottomnav{right:78px}
  html.sf-standalone.md .md-fab{bottom:calc(42px + var(--sf-dock-safe-bottom,0px))}
- html.sf-standalone.md .md-menu{bottom:calc(114px + var(--sf-dock-safe-bottom,0px))}
 }
 
 /* ---- Rows and tables ---- */

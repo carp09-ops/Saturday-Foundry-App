@@ -194,13 +194,7 @@ html.md .sf-bottom-ribbon{background:rgba(5,8,13,.6);border-color:var(--line);co
 /* ---- Quick actions ------------------------------------------------------------------ */
 html.md .md-fab{position:fixed;z-index:61;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 84px);width:54px;height:54px;border:0;border-radius:50%;color:#fff;display:grid;place-items:center;background:#1b2438;box-shadow:var(--md-rim);transition:transform .3s var(--md-spring)}
 html.md .md-fab .icon{width:24px;height:24px;stroke-width:2.2}
-html.md .md-fab.open{transform:rotate(45deg)}
-html.md .md-menu{position:fixed;z-index:61;right:16px;bottom:calc(env(safe-area-inset-bottom,0px) + 148px);width:238px;padding:8px;border-radius:24px;display:grid;gap:2px;background:linear-gradient(160deg,rgba(40,48,62,.92),rgba(16,22,32,.94));box-shadow:inset 0 1px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.2),0 30px 60px -20px #000;-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);transform-origin:calc(100% - 27px) calc(100% + 37px);transform:scale(.2);opacity:0;pointer-events:none;transition:transform .34s var(--md-spring),opacity .18s}
-html.md .md-menu.open{transform:none;opacity:1;pointer-events:auto}
-html.md .md-menu button{display:flex;align-items:center;gap:12px;min-height:46px;padding:0 12px;border:0;border-radius:16px;background:none;color:#fff;font:600 15px/1 Geist,sans-serif;text-align:left}
-html.md .md-menu button:active{background:rgba(255,255,255,.12)}
-html.md .md-menu .icon{width:20px;height:20px;color:#ffc4da}
-@media (hover:hover){html.md .md-menu button:hover{background:rgba(255,255,255,.1)}html.md :is(.sports-card,.market-card,.story-card,.league-choice,.program-choice,.career-trophy):hover{box-shadow:var(--md-rim),0 0 0 1px rgba(255,255,255,.22)}}
+@media (hover:hover){html.md :is(.sports-card,.market-card,.story-card,.league-choice,.program-choice,.career-trophy):hover{box-shadow:var(--md-rim),0 0 0 1px rgba(255,255,255,.22)}}
 
 /* ---- Loading, sign-in ------------------------------------------------------------------- */
 html.md .loading{padding-top:120px;text-align:center}
@@ -241,7 +235,6 @@ html.md .auth-tabs button{flex:1;min-height:40px;background:none;box-shadow:none
  html.md .md-copy{padding-left:36px;padding-right:36px}
  html.md .md-rail{max-width:720px}
  html.md .md-fab{bottom:28px;right:28px}
- html.md .md-menu{bottom:92px;right:28px}
  html.md .mast{padding-left:28px;padding-right:28px}
 }
 
@@ -350,7 +343,6 @@ html.md .explore-grid .row .copy{padding-right:20px}
 html.md .mast{transition:background .3s}
 html.md .md-scrolled .mast{background:rgba(7,11,20,.74);-webkit-backdrop-filter:blur(22px) saturate(160%);backdrop-filter:blur(22px) saturate(160%);box-shadow:inset 0 -.5px 0 rgba(255,255,255,.14)}
 html.sf-standalone.md .md-fab{bottom:calc(var(--sf-dock-safe-bottom,0px) + 116px)}
-html.sf-standalone.md .md-menu{bottom:calc(var(--sf-dock-safe-bottom,0px) + 180px)}
 html.sf-standalone.md .sf-bottom-ribbon{background:rgba(5,8,13,.82);border-color:rgba(255,255,255,.12);color:#e6ebf3}
 html.sf-standalone.md .sf-bottom-ribbon-text,html.sf-standalone.md .sf-ticker-card{color:#e6ebf3}
 html.sf-standalone.md .sf-ticker-card b{color:#ffa3c6}
@@ -405,7 +397,7 @@ html.md .page-scores .sports-card{content-visibility:auto;contain-intrinsic-size
  html.md{--md-tile:linear-gradient(160deg,#252c3c,#171d2a);--md-lens:linear-gradient(180deg,#4a546a,#343d51);--surface:#1c2331;--white:#1f2636;--panel:#1a2130;--canvas:#10151f}
  html.md .bottomnav{background:#1b2232!important}
  html.md .md-scrolled .mast,html.md .md-jumps{background:#0a0f1c}
- html.md dialog.sheet,html.md .md-menu{background:#161c29}
+ html.md dialog.sheet{background:#161c29}
  html.md .md-chip,html.md .broadcast-channel{background:#3a4358}
 }
 @media (prefers-contrast:more){html.md{--muted:#e9eef6;--subtle:#d5dce8;--line:rgba(255,255,255,.34);--line-strong:rgba(255,255,255,.5)}html.md .bottomnav button{color:#fff}html.md .md-headline .md-dim{opacity:.9}}
