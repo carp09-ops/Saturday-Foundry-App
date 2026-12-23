@@ -194,16 +194,17 @@ function mdRollGo(d,form){
  mdRollStep=Math.max(1,Math.min(3,mdRollStep+d));mdRollShow(form);form.querySelector('.md-steps')?.scrollIntoView({block:'nearest'});
 }
 function mdJump(id){document.getElementById(id)?.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})}
-function mdToggleFab(force){mdFabOpen=typeof force==='boolean'?force:!mdFabOpen;const f=document.querySelector('.md-fab'),m=document.querySelector('.md-menu');if(f){f.classList.toggle('open',mdFabOpen);f.setAttribute('aria-expanded',String(mdFabOpen))}if(m)m.classList.toggle('open',mdFabOpen)}
-function mdAct(fn){mdToggleFab(false);fn()}
-function mdFab(app){
- const mine=myTeam(),mineGame=mine?teamGames(mine).find(g=>typeof scoreEntryAllowed==='function'&&scoreEntryAllowed(g)):null,items=[];
- if(mineGame)items.push(['Enter final score',`mdAct(()=>beginResult('${uid(mineGame.id)}'))`,'scores']);
- if(mine&&typeof activeSeason==='function'&&activeSeason()&&typeof openAddGame==='function')items.push(['Add a matchup','mdAct(()=>openAddGame())','scores']);
- items.push(['Analytics',"mdAct(()=>go('analytics'))",'chart'],['The Saturday report',"mdAct(()=>go('stories'))",'bell'],['Explore the Foundry',"mdAct(()=>go('explore'))",'search'],['Teams & coaches',"mdAct(()=>go('teams'))",'teams'],['My Career',"mdAct(()=>go('mycareer'))",'legacy']);
- if(typeof canManage==='function'&&canManage())items.push(['League office',"mdAct(()=>go('office'))",'standings']);
- app.insertAdjacentHTML('beforeend',`<div class="md-menu${mdFabOpen?' open':''}" role="menu" aria-label="Quick actions">${items.filter(i=>routes.has(i[1].match(/go\('(\w+)'\)/)?.[1]||'home')).map(([n,a,i])=>`<button role="menuitem" onclick="${a}">${ico(i)}<span>${esc(n)}</span></button>`).join('')}</div><button class="md-fab${mdFabOpen?' open':''}" onclick="mdToggleFab()" aria-expanded="${mdFabOpen}" aria-label="Quick actions"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`);
+function mdToggleFab(){navMenu()}
+// What "+" offers. nav.js draws the menu, and reuses the score actions when the Scores tab is held.
+function mdActions(){
+ const mine=myTeam(),mineGame=mine?teamGames(mine).find(g=>typeof scoreEntryAllowed==='function'&&scoreEntryAllowed(g)):null,items=[],to=(name,sub,r,icon)=>routes.has(r)&&items.push({name,sub,icon,fn:()=>go(r)});
+ if(mineGame)items.push({name:'Enter final score',sub:`${mineGame.away} at ${mineGame.home}, week ${mineGame.week_number}`,icon:'scores',score:true,fn:()=>beginResult(mineGame.id)});
+ if(mine&&typeof activeSeason==='function'&&activeSeason()&&typeof openAddGame==='function')items.push({name:'Add a matchup',sub:'Put a game on your schedule',icon:'scores',score:true,fn:()=>openAddGame()});
+ to('Analytics','League, coach and head-to-head numbers','analytics','chart');to('The Saturday report','This week’s stories','stories','bell');to('Explore the Foundry','Every league tool in one place','explore','search');to('Teams & coaches','Programs, records and schedules','teams','teams');to('My Career','Every league, every season','mycareer','legacy');
+ if(typeof canManage==='function'&&canManage())to('League office','Week, results and invitations','office','standings');
+ return items;
 }
+function mdFab(app){app.insertAdjacentHTML('beforeend',`<button class="md-fab" onclick="mdToggleFab()" aria-expanded="${mdFabOpen}" aria-haspopup="dialog" aria-label="Quick actions and search"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button>`)}
 function mdTabs(){
  document.querySelectorAll('.bottomnav,.desktopnav').forEach(nav=>{
   const bs=[...nav.querySelectorAll('button')];let i=bs.findIndex(b=>b.classList.contains('on'));
@@ -231,11 +232,9 @@ function mdDecorate(){
  if(ready&&season&&!app.querySelector('.md-fab'))mdFab(app);
  mdTabs();
  if(ready){mdLoadCandidates();mdInboxPaint()}
- if(mdLastRoute!==route){mdLastRoute=route;mdFabOpen=false;if(route!=='office')mdRollStep=1;main.classList.add('md-enter')}
+ if(mdLastRoute!==route){mdLastRoute=route;if(route!=='office')mdRollStep=1;main.classList.add('md-enter')}
 }
 const mdBaseRender=render;
 render=function(){mdBaseRender();try{mdDecorate()}catch(e){console.error('Matchday layer',e)}};
 document.addEventListener('pointermove',e=>{const s=e.target.closest?.('.md-stage');if(!s||matchMedia('(prefers-reduced-motion: reduce)').matches)return;const r=s.getBoundingClientRect();s.style.setProperty('--mx',((e.clientX-r.left)/r.width-.5).toFixed(3));s.style.setProperty('--my',((e.clientY-r.top)/r.height-.5).toFixed(3))},{passive:true});
 document.addEventListener('scroll',e=>{if(e.target?.id==='screenViewport')$('app')?.classList.toggle('md-scrolled',e.target.scrollTop>150)},{capture:true,passive:true});
-document.addEventListener('click',e=>{if(mdFabOpen&&!e.target.closest?.('.md-fab,.md-menu'))mdToggleFab(false)});
-document.addEventListener('keydown',e=>{if(e.key==='Escape'&&mdFabOpen)mdToggleFab(false)});
