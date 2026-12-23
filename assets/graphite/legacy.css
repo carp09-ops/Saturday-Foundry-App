@@ -11,22 +11,22 @@
 .throne-art.vacant .throne-light{background:conic-gradient(from 180deg at 50% -6%,transparent 0 163deg,rgba(214,226,255,.30) 176deg 184deg,transparent 197deg)}
 .throne-copy{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;gap:5px;width:100%;padding:0 18px 22px}
 .throne-kicker{font-size:11px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:#ffd285}
-.throne-name{font-size:44px;font-weight:760;line-height:1;letter-spacing:-.05em;color:#fff;background:none;border:0;padding:2px 8px;min-height:44px}
+.throne-name{font-size:44px;font-weight:700;line-height:1;letter-spacing:-.05em;color:#fff;background:none;border:0;padding:2px 8px;min-height:44px}
 .throne-line{margin:0;font-size:15px;line-height:1.45;color:#dfe6f0;max-width:460px}
 .throne-line b{color:#fff}
 .throne-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;margin-top:7px}
-.throne-chips span{font-size:12px;font-weight:650;line-height:1.3;padding:6px 11px;border-radius:30px;color:#fff;background:rgba(255,255,255,.15)}
-.throne-tag{margin:6px 0 0;font-size:13px;font-weight:650;color:#ffa9cb}
+.throne-chips span{font-size:12px;font-weight:600;line-height:1.3;padding:6px 11px;border-radius:30px;color:#fff;background:rgba(255,255,255,.15)}
+.throne-tag{margin:6px 0 0;font-size:13px;font-weight:600;color:#ffa9cb}
 .throne-mini{display:block;flex:none;width:30px;height:25px;background:url(assets/graphite/brand/champion-crown.webp) center/contain no-repeat}
 
 .chase,.reigns,.drought-card{background:var(--white,#fff);border:1px solid var(--line);border-radius:12px;overflow:hidden}
 .chase-row{display:grid;grid-template-columns:18px 38px minmax(0,1fr);align-items:center;gap:4px 12px;width:100%;padding:14px 16px;text-align:left;border-bottom:1px solid var(--line)}
 .chase-row:last-child,.reign:last-child,.drought-row:last-child{border-bottom:0}
-.chase-pos{font-size:15px;font-weight:750;color:var(--muted)}
+.chase-pos{font-size:15px;font-weight:700;color:var(--muted)}
 .chase-row .league-team-badge{width:38px;height:38px;object-fit:contain}
 .chase-id{display:grid;gap:2px;min-width:0}
-.chase-id b{font-size:16.5px}
-.chase-id small{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.chase-id b{font-size:17px}
+.chase-id small{font-size:13px;line-height:1.35;color:var(--muted)}
 .chase-rungs{grid-column:2/-1;display:grid;grid-template-columns:repeat(4,1fr);gap:5px;margin-top:8px}
 .chase-rungs i{display:block;font-style:normal;border-top:5px solid var(--line-strong,#d5d0c8);border-radius:3px;padding-top:6px}
 .chase-rungs em{font-style:normal;font-size:11px;font-weight:600;color:var(--muted);white-space:nowrap}
@@ -42,37 +42,37 @@
 .shelf-item.crown .shelf-case{background:radial-gradient(ellipse 70% 62% at 50% 30%,rgba(255,210,133,.75),rgba(140,60,90,.45) 58%,#141a28 100%)}
 .shelf-case img{max-width:78%;max-height:118px;object-fit:contain;filter:drop-shadow(0 10px 10px rgba(0,0,0,.5))}
 .shelf-item>:not(.shelf-case){padding-inline:12px}
-.shelf-item strong{font-size:13.5px;line-height:1.25}
+.shelf-item strong{font-size:14px;line-height:1.25}
 .shelf-item small{font-size:12px;color:var(--muted)}
 
 .tier-card{display:block;width:100%;text-align:left;background:var(--white,#fff);border:1px solid var(--line);border-radius:12px;padding:15px 16px;margin:0 0 10px}
 .tier-head{display:flex;align-items:center;gap:11px}
-.tier-rank{font-size:20px;font-weight:780;min-width:16px;text-align:center;color:var(--accent)}
+.tier-rank{font-size:20px;font-weight:700;min-width:16px;text-align:center;color:var(--accent)}
 .tier-head .league-team-badge{width:38px;height:38px;object-fit:contain;flex:none}
 .tier-id{display:grid;gap:1px;flex:1;min-width:0}
-.tier-id b{font-size:16.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.tier-id span{font-size:12.5px;color:var(--muted)}
+.tier-id b{font-size:17px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tier-id span{font-size:13px;color:var(--muted)}
 .tier-id em{font-style:normal;color:#9a6b1f}
 .tier-record{display:grid;justify-items:end}
-.tier-record b{font-size:23px;font-weight:760;line-height:1.05;letter-spacing:-.04em}
-.tier-record small,.tier-stats small,.drought-cell small{font-size:11.5px;color:var(--muted)}
+.tier-record b{font-size:24px;font-weight:700;line-height:1.05;letter-spacing:-.04em}
+.tier-record small,.tier-stats small,.drought-cell small{font-size:12px;color:var(--muted)}
 .tier-meter{display:block;height:6px;border-radius:6px;margin:13px 0 11px;background:var(--line);overflow:hidden}
 .tier-meter i{display:block;height:100%;border-radius:6px;background:var(--accent)}
 .tier-stats{display:grid;grid-template-columns:repeat(3,1fr)}
 .tier-stats>span{display:grid;gap:1px}
 .tier-stats>span:nth-child(2){justify-items:center}.tier-stats>span:last-child{justify-items:end}
-.tier-stats b{font-size:15.5px}
+.tier-stats b{font-size:15px}
 .tier-stats .pos{color:#1e7a46}.tier-stats .neg{color:var(--accent)}
 
 .drought-row{display:grid;grid-template-columns:minmax(0,1.25fr) repeat(3,minmax(0,1fr));align-items:center;gap:6px;padding:12px 14px;border-bottom:1px solid var(--line)}
 .drought-row.league{display:flex;justify-content:space-between;gap:12px}
 .drought-coach{display:flex;align-items:center;gap:9px;min-width:0}
 .drought-row.league .drought-coach{flex:none}
-.drought-coach b{font-size:14.5px;overflow:hidden;text-overflow:ellipsis}
+.drought-coach b{font-size:15px;overflow:hidden;text-overflow:ellipsis}
 .drought-coach .league-team-badge{width:28px;height:28px;object-fit:contain;flex:none}
-.drought-wait{font-size:13px;font-weight:650;text-align:right;color:var(--accent)}
+.drought-wait{font-size:13px;font-weight:600;text-align:right;color:var(--accent)}
 .drought-cell{display:grid;gap:1px;justify-items:end;text-align:right}
-.drought-cell b{font-size:13.5px}
+.drought-cell b{font-size:14px}
 .drought-cell.never b{color:var(--muted);font-weight:500}
 .drought-cell.cold b{color:#b0620f}
 .drought-cell.hot b{color:#1e7a46}
@@ -86,7 +86,7 @@
 .ms-ring .on{stroke:var(--accent);stroke-linecap:round}
 .ms-ring .league-team-badge{width:42px;height:42px;object-fit:contain}
 .ms-card b{font-size:15px}
-.ms-card strong{font-size:20px;font-weight:760;letter-spacing:-.04em}
+.ms-card strong{font-size:20px;font-weight:700;letter-spacing:-.04em}
 .ms-card small{font-size:12px;line-height:1.35;color:var(--muted)}
 .ms-heisman{color:#9a6b1f!important}
 .ms-card.league{grid-column:1/-1;display:flex;align-items:center;text-align:left;gap:12px;padding:15px 16px}
@@ -96,13 +96,13 @@
 .reign{display:grid;grid-template-columns:44px 34px minmax(0,1fr) 18px;align-items:center;gap:12px;width:100%;padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
 .reign-no{display:grid;line-height:1.1}
 .reign-no small{font-size:11px;color:var(--muted)}
-.reign-no b{font-size:20px;font-weight:760}
+.reign-no b{font-size:20px;font-weight:700}
 .reign-logo{display:grid;place-items:center;width:34px;height:34px}
 .reign-logo img{width:32px;height:32px;object-fit:contain}
 .reign-logo i{width:26px;height:26px;border-radius:50%;border:1.5px dashed var(--line-strong,#c9c4bb)}
 .reign-id{display:grid;gap:2px;min-width:0}
 .reign-id b{font-size:15px}
-.reign-id small{font-size:12.5px;line-height:1.35;color:var(--muted)}
+.reign-id small{font-size:13px;line-height:1.35;color:var(--muted)}
 .reign .icon{width:16px;color:var(--muted)}
 
 /* ---- Glass ------------------------------------------------------------------------------------------------ */
@@ -119,8 +119,6 @@ html.md .md-throne .throne-copy{padding:0}
 html.md .md-throne h1.md-quiet{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 html.md .throne-name{text-shadow:0 2px 22px rgba(0,0,0,.6)}
 html.md .throne-chips span{background:var(--md-lens);box-shadow:var(--md-lens-rim);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px)}
-html.md .throne-art:not(.vacant) .throne-light{animation:throneBreathe 6s ease-in-out infinite}
-@keyframes throneBreathe{50%{opacity:.68}}
 html.md :is(.chase-row,.reign,.drought-row){border-color:rgba(255,255,255,.11);color:#fff}
 html.md .chase-pos,html.md .tier-rank{color:#ffd0e3}
 html.md .chase-rungs i{border-color:rgba(255,255,255,.16)}
@@ -131,12 +129,12 @@ html.md .shelf-item{background:var(--md-tile);border:0;border-radius:var(--md-r)
 html.md .tier-card.top{background:radial-gradient(ellipse 80% 90% at 0 0,rgba(255,210,133,.30),transparent 66%),var(--md-tile)!important}
 html.md .tier-card.top .tier-rank{color:var(--md-gold)}
 html.md .tier-meter{background:rgba(255,255,255,.12)}
-html.md .tier-meter i{background:linear-gradient(90deg,#ff6aa6,#ffc2d9)}
-html.md .tier-card.top .tier-meter i{background:linear-gradient(90deg,#e0a04a,#ffe3ad)}
+html.md .tier-meter i{background:var(--accent)}
+html.md .tier-card.top .tier-meter i{background:var(--md-gold)}
 html.md .tier-id em,html.md .ms-heisman{color:var(--md-gold)!important}
 html.md .drought-cell.cold b{color:#ffb877}
 html.md .drought-cell.hot b{color:#8ef0cf}
-html.md .drought-row.league,html.md .ms-card.league{background:linear-gradient(160deg,rgba(255,106,166,.26),rgba(255,255,255,.05))!important}
+html.md .drought-row.league,html.md .ms-card.league{background:var(--md-tile)!important}
 html.md .drought-wait{color:#ffc4da}
 html.md .ms-ring circle{stroke:rgba(255,255,255,.13)}
 html.md .ms-ring .on{stroke:#ff7fb1}
@@ -146,4 +144,4 @@ html.md .reign .icon{color:rgba(255,255,255,.55)}
 html.md :is(.chase-row,.reign,.tier-card,.shelf-item):active{transform:scale(.988)}
 @media(max-width:350px){.drought-row{grid-template-columns:repeat(3,1fr)}.drought-row>.drought-coach{grid-column:1/-1}.drought-row>.drought-cell{justify-items:start;text-align:left}html.md .md-throne .throne-art{width:270px}html.md .md-throne .md-copy{padding-top:374px}}
 @media(min-width:701px){.ms-grid{grid-template-columns:repeat(auto-fit,minmax(160px,1fr))}.ms-grid>.ms-card:not(.league):last-child{grid-column:auto!important}.shelf{margin-inline:0;padding-inline:0}.chase-row{grid-template-columns:18px 38px minmax(0,1fr) minmax(300px,1fr)}.chase-rungs{grid-column:auto;margin:0}}
-@media(prefers-reduced-motion:reduce){html.md .throne-art .throne-light{animation:none!important}}
+

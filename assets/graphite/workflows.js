@@ -265,7 +265,7 @@ function weekProgressStrip(){
  const p=weekProgress(week);if(!p.total)return '';
  const maxWeek=Math.max(0,...games().map(g=>Number(g.week_number)||0));
  const sub=p.pending.length?('Waiting on '+p.waiting.join(', ')):(Number(week)>=maxWeek?'All in — the season is complete':'All in — the week advances automatically');
- return `<div class="week-progress"><strong>Week ${esc(week)} · ${p.done} of ${p.total} coach games in</strong><span>${esc(sub)}</span></div>`;
+ return `<div class="week-progress"><strong>Week ${esc(week)} · ${p.done} of ${p.total} coach games in</strong><span>${esc(sub)}</span><i class="yard-ticks" aria-hidden="true">${Array.from({length:p.total},(_,i)=>`<i${i<p.done?' class="in"':''}></i>`).join('')}</i></div>`;
 }
 async function maybeAutoAdvanceWeek(){
  if(!canManage()||!season?.is_active||mutationPending)return;

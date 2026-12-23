@@ -1,0 +1,144 @@
+/* ==========================================================================
+   Matchday Glass polish (10.1.80). Loaded last, Glass look only; Classic is untouched.
+   Design method: unslop by Damir Sokolovsky (@heydamir), CC BY 4.0.
+   Pink is the one action colour. The yard-line tick marks week progress and nothing else.
+   ========================================================================== */
+
+/* ---- Floor: nothing a coach reads is smaller than 11px ---- */
+html.md .eyebrow,
+html.md .table th,
+html.md .footer,
+html.md .fixture,
+html.md .word small,
+html.md .bottomnav button,
+html.md .cardmeta,
+html.md .team-logo-fallback,
+html.md .match-team small,
+html.md .match-note,
+html.md .news-row small,
+html.md .weekstrip button span,
+html.md .scoreday,
+html.md .sport-note,
+html.md .team-header .eyebrow,
+html.md .schedule-row small,
+html.md .schedule-row .outcome,
+html.md .statline small,
+html.md .statline span,
+html.md .card-preview span,
+html.md .honors-strip small,
+html.md .badge,
+html.md .game-scorehero small,
+html.md .game-status,
+html.md aside h3,
+html.md .indexlabel,
+html.md .table-team small,
+html.md .table-team .badge,
+html.md .match-context,
+html.md .broadcast-panel small,
+html.md .trophygrid small,
+html.md .weekstrip button small,
+html.md .live-badge,
+html.md .live-chip,
+html.md .replay-badge,
+html.md .bye-note,
+html.md .build-badge,
+html.md .crumb span,
+html.md .program-choice small,
+html.md .choice-status,
+html.md .rating-strip,
+html.md .login-hero .eyebrow,
+html.md .welcome-line button:last-child,
+html.md .word,
+html.md .dynasty-line-head,
+html.md .dynasty-line-detail,
+html.md .brand-context,
+html.md.sf-standalone .bottomnav button,
+html.md.sf-standalone .sf-bottom-ribbon-mark,
+html.md.sf-standalone .sf-bottom-ribbon-text,
+html.md.sf-standalone .sf-ticker-brand-text,
+html.md.sf-standalone .sf-ticker-card,
+html.md .postseason-chip,
+html.md .art-credit,
+html.md .report-score>small,
+html.md .matchup-copy>small,
+html.md .matchup-copy .eyebrow,
+html.md .report-score b,
+html.md .career-identity .eyebrow,
+html.md .chapter-record small,
+html.md .career-move,
+html.md .career-trophy small,
+html.md .career-titles span,
+html.md .cfp-eyebrow,
+html.md .cfp-match-label,
+html.md .cfp-match-label b,
+html.md .cfp-name .team-rec,
+html.md .cfp-pending .cfp-name,
+html.md .cfp-finish span,
+html.md .cfp-jumps button{font-size:11px;letter-spacing:0}
+
+/* ---- Labels in sentence case ---- */
+html.md :is(.throne-kicker,.an-versus>span,.an-card h3,.an-board th,.an-h2h-mid span,.an-home small,.bracket-game-head,.watch-stand-cta,.cfp-round h3,.cfp-match-label,.cardmeta,.gameday-head){text-transform:none;letter-spacing:0}
+html.md :is(.throne-kicker,.an-versus>span,.an-card h3,.eyebrow,.md-kicker){font-size:13px}
+
+/* ---- Radii step down from panel to control instead of everything being a pill ---- */
+html.md :is(.primary,.secondary,.card-score-entry,.quicklinks button,.section-jumps button,.career-jumps button,.md-pick button,.an-chips button,.filterbar button,.foundry-trophy-tabs button,.cfp-jumps button,.md-steps li){border-radius:var(--md-ctl)}
+html.md :is(.md-rail,.md-jumps,.an-seg,.auth-tabs,.md-look .filterbar){border-radius:16px}
+html.md :is(.md-rail,.md-jumps,.an-seg,.auth-tabs,.md-look .filterbar) button{border-radius:12px}
+html.md :is(.searchbox,input:not([type=checkbox]),select,textarea){border-radius:var(--md-ctl)}
+html.md .weekstrip button{border-radius:var(--md-ctl)}
+html.md .an-tile{border-radius:16px}
+
+/* ---- Facts are text, not pills ---- */
+html.md .broadcast-channel{padding:0;background:none;box-shadow:none;border-radius:0;color:var(--muted);font-size:12px;letter-spacing:0}
+html.md .md-chips{gap:4px 0}
+html.md .md-chip:not(.md-live){padding:0;background:none;box-shadow:none;border-radius:0;font-size:13px;letter-spacing:0;color:#e6ebf3}
+html.md .md-chip:not(.md-live)+.md-chip:not(.md-live)::before{content:"";width:1px;height:12px;margin:0 10px;background:rgba(255,255,255,.35)}
+html.md .build-badge{background:none;padding:0;color:var(--muted);letter-spacing:0}
+html.md .throne-chips{gap:4px 16px}
+html.md .throne-chips span{padding:0;background:none;box-shadow:none;border-radius:0;-webkit-backdrop-filter:none;backdrop-filter:none;font-size:13px}
+
+/* ---- Dock: solid enough to read over any page, with quick actions beside it, never over a card ---- */
+html.md .bottomnav{background:rgba(20,28,46,.96)!important}
+@media(max-width:899px){
+ html.md .bottomnav:not(:last-child){right:78px}
+ html.md .md-fab{right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 8px);width:60px;height:60px}
+ html.md .md-menu{right:10px;bottom:calc(env(safe-area-inset-bottom,0px) + 80px)}
+ html.sf-standalone.md .bottomnav{right:78px}
+ html.sf-standalone.md .md-fab{bottom:calc(42px + var(--sf-dock-safe-bottom,0px))}
+ html.sf-standalone.md .md-menu{bottom:calc(114px + var(--sf-dock-safe-bottom,0px))}
+}
+
+/* ---- Rows and tables ---- */
+html.md .team-directory-row{padding:12px 16px;margin-bottom:8px}
+html.md .tablewrap{margin-top:12px}
+html.md .team-rank{font-family:inherit;font-weight:600}
+@media(max-width:700px){
+ html.md .tablewrap{padding:4px 12px}
+ html.md .page-standings .table :is(th,td){padding-left:0;padding-right:8px}
+ html.md .page-standings .table :is(th,td):last-child{padding-right:0;text-align:right}
+ html.md .page-standings .table td:nth-child(2){min-width:0}
+ html.md .bottomnav button{letter-spacing:-.025em}
+}
+
+/* ---- Home: one matchup, told once ---- */
+html.md .md-folded .match-open{display:none}
+html.md .md-hero-crown{display:inline-block;width:26px;height:22px;vertical-align:.12em;background:url(assets/graphite/brand/champion-crown.webp) center/contain no-repeat}
+
+/* ---- Signature: yard-line ticks for week progress ---- */
+.yard-ticks{display:none}
+html.md .week-progress{flex-wrap:wrap;margin-top:12px}
+html.md .career-identity+.career-titles{margin-top:12px}
+html.md .yard-ticks{display:flex;align-items:flex-end;gap:4px;flex:1 0 100%;height:16px}
+html.md .yard-ticks:not(:has(i+i)){display:none}
+html.md .yard-ticks i{flex:1;border-radius:0;height:8px;border-left:2px solid rgba(255,255,255,.35)}
+html.md .yard-ticks i.in{height:16px;border-color:var(--accent)}
+html.md .weekstrip button{position:relative}
+html.md .weekstrip button::after{content:"";position:absolute;left:50%;bottom:0;width:2px;height:5px;margin-left:-1px;background:rgba(255,255,255,.28)}
+html.md .weekstrip button.selected::after{height:9px;background:var(--accent)}
+
+/* ---- Smallest phones: the dock keeps every tab name whole ---- */
+@media(max-width:359px){
+ html.md .bottomnav:not(:last-child),html.sf-standalone.md .bottomnav{left:6px;right:62px;padding-inline:3px}
+ html.md .md-fab,html.sf-standalone.md .md-fab{right:6px;width:50px;height:50px;margin-bottom:5px}
+ html.md .bottomnav button{font-size:10px;letter-spacing:-.03em}
+}

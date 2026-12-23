@@ -52,16 +52,28 @@ const MD_TAB_OF={team:'standings',coach:'legacy',career:'legacy',seasonarchive:'
 function mdRail(){const r=MD_RAILS.find(r=>r.routes.includes(route));if(!r)return '';return `<nav class="md-rail" aria-label="Section">${r.items.filter(([,to])=>routes.has(to)).map(([n,to])=>`<button class="${route===to?'on':''}" ${route===to?'aria-current="page"':''} onclick="go('${to}')">${esc(n)}</button>`).join('')}</nav>`}
 function mdChips(ctx){
  const g=ctx.game,out=[];
- if(g){const ra=record(g.awayId),rh=record(g.homeId);if(route!=='home')out.push(esc(g.week_label||'Week '+g.week_number));if(ra.gp||rh.gp)out.push(esc(`${ra.w}–${ra.l} · ${rh.w}–${rh.l}`));if(g.projected_network)out.push(esc(g.projected_network));if(g.final&&g.overtime)out.push('OT');const lv=liveScoreFor(g);if(lv)out.push(`<span class="md-live-score">● ${esc(lv.away_score)}–${esc(lv.home_score)}${livePeriod(lv)?' · '+esc(livePeriod(lv)):''}</span>`)}
+ if(g){const ra=record(g.awayId),rh=record(g.homeId);if(route!=='home')out.push(esc(g.week_label||'Week '+g.week_number));if(ra.gp||rh.gp)out.push(esc(`${ra.w}–${ra.l} · ${rh.w}–${rh.l}`));if(route==='home'&&!g.final&&kickoffTime(g))out.push(esc(kickoffTime(g)));if(g.projected_network)out.push(esc(g.projected_network));else if(route==='home'&&networkShort(g))out.push(esc(networkShort(g)));if(g.final&&g.overtime)out.push('OT');const lv=liveScoreFor(g);if(lv)out.push(`<span class="md-live-score">● ${esc(lv.away_score)}–${esc(lv.home_score)}${livePeriod(lv)?' · '+esc(livePeriod(lv)):''}</span>`)}
  else if(ctx.mode==='solo'){const t=ctx.teams[0],r=record(t),p=program(t),nm=route==='team'?'':(teamData(t)?.name||'')+' ';if(r.gp)out.push(esc(`${nm}${r.w}–${r.l}`));if(p?.conference)out.push(esc(p.conference));if(p?.coach_name)out.push(esc('Coach '+p.coach_name))}
  return out.map(c=>`<span class="md-chip">${c}</span>`).join('')+(ctx.live?'<span class="md-chip md-live">● Live</span>':'');
 }
 function mdHomeHeadline(ctx){
  const g=ctx.game,mine=myTeam();if(!g||!mine)return '';
- const away=g.awayId===mine,me=away?g.awayId:g.homeId,them=away?g.homeId:g.awayId,rk=id=>{const r=displayRank(g,id);return r?`<small>#${r}</small> `:''},name=id=>esc(id===g.awayId?g.away:g.home),pts=id=>g.final?` <b>${esc(id===g.awayId?g.a:g.h)}</b>`:'';
+ const away=g.awayId===mine,me=away?g.awayId:g.homeId,them=away?g.homeId:g.awayId,rk=id=>{const r=displayRank(g,id);return r?`<small>#${r}</small> `:''},name=id=>esc(id===g.awayId?g.away:g.home)+(id&&id===model.defendingTeamId?' <i class="md-hero-crown" role="img" aria-label="Defending national champion"></i>':''),pts=id=>g.final?` <b>${esc(id===g.awayId?g.a:g.h)}</b>`:'';
  const won=g.final&&num(away?g.a:g.h)>num(away?g.h:g.a);
  const idle=!g.final&&num(g.week_number)!==num(week),status=g.final?`Week ${esc(g.week_number)} · Final${g.overtime?' · OT':''} · ${won?'Win':'Loss'}`:idle?`Week ${esc(week)} · Bye week · Next up, week ${esc(g.week_number)}`:`Week ${esc(g.week_number)} · Your next game`;
  return `<div class="md-kicker">${status}</div><button class="md-headline" onclick="openGame('${uid(g.id)}')" aria-label="Open game details"><span>${rk(me)}${name(me)}${pts(me)}</span><span class="md-dim">${g.final?'':(away?'at ':'vs ')}${rk(them)}${name(them)}${pts(them)}</span></button>`;
+}
+// The Home stage already names both teams, their records and the score, so the card below it for the
+// same game keeps only what the stage does not show: the line, the score button and the details link.
+function mdFoldCard(main,g){
+ const c=main.querySelector('.sports-card'),open=c?.querySelector('.match-open');
+ if(open&&uid(g.id)&&(open.getAttribute('onclick')||'').includes(uid(g.id)))c.classList.add('md-folded');
+}
+// Shared markup spells a few labels in capitals for Classic; the Glass look reads them in sentence case.
+const MD_LABELS={'UPCOMING':'Upcoming','FINAL':'Final','YOUR TEAM':'Your team','LEAD STORY':'Lead story','THE SATURDAY REPORT':'The Saturday report','A PROGRAM IS WAITING':'A program is waiting','STATEMENT WIN':'Statement win','USER SHOWDOWN':'User showdown','POLL WATCH':'Poll watch','EXTRA FOOTBALL':'Extra football','FINAL WHISTLE':'Final whistle','NEXT UP':'Next up','PLAYOFF RESULT':'Playoff result','BOWL RESULT':'Bowl result','EVERY LEAGUE. EVERY EDITION.':'Every league. Every edition.','WEEK':'Week','FOUNDRY':'Foundry','TEAM':'Team','CONF':'Conf','OVERALL':'Overall','STREAK':'Streak'};
+const MD_LABEL_RE=new RegExp('\\b('+Object.keys(MD_LABELS).sort((a,b)=>b.length-a.length).join('|').replace(/\./g,'\\.')+')(?![A-Za-z])','g');
+function mdSentence(main){
+ main.querySelectorAll('.cardmeta span,.eyebrow,.career-identity *,.report-score small,.report-score span,.report-art *,.table th,.table-team small,.report-edition,.report-edition *,.report-status small,.game-status,.cfp-match-label *').forEach(el=>el.childNodes.forEach(n=>{if(n.nodeType===3){const t=n.nodeValue.replace(MD_LABEL_RE,m=>MD_LABELS[m]);if(t!==n.nodeValue)n.nodeValue=t}}));
 }
 function mdStage(main){
  const ctx=mdContext(),stage=document.createElement('section');
@@ -79,6 +91,7 @@ function mdStage(main){
  if(src&&host.matches('.team-header'))host.classList.add('md-emptied');
  if(!lead.length&&host){const sh=host.matches('.sectionhead')?host:host.querySelector(':scope > .sectionhead:first-child'),h2=sh?.querySelector('h2');if(h2){copy.insertAdjacentHTML('beforeend',`<div class="eyebrow">${esc(dynasty?.name||'Saturday Foundry')}</div><h1>${esc(h2.textContent)}</h1>`);if(!sh.querySelector('button'))sh.classList.add('md-emptied')}}
  const home=route==='home'?mdHomeHeadline(ctx):'';
+ if(home)mdFoldCard(main,ctx.game);
  if(home){copy.insertAdjacentHTML('beforeend',home);lead.forEach(el=>{el.classList.add('md-quiet');copy.appendChild(el)})}
  else lead.forEach(el=>copy.appendChild(el));
  // Legacy: the throne is the stage. Its scene and words move up from the page body.
@@ -213,6 +226,7 @@ function mdDecorate(){
  app.classList.toggle('md-ready',ready);
  app.classList.toggle('md-scrolled',($('screenViewport')?.scrollTop||0)>150);
  if(ready&&!main.querySelector('.md-stage'))mdStage(main);
+ if(ready)mdSentence(main);
  if(ready&&route==='coach')mdCoachFeature(main);
  if(ready&&season&&!app.querySelector('.md-fab'))mdFab(app);
  mdTabs();

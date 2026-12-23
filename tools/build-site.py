@@ -11,7 +11,7 @@ if not re.fullmatch(r'\d+\.\d+\.\d+(?:-(?:beta|rc)\.\d+)?', version):
     raise SystemExit('Unsupported release version')
 major = '.'.join(version.split('.')[:2])
 badge = major + (' RC ' + version.split('-rc.')[1] if '-rc.' in version else ' BETA ' + version.split('-beta.')[1] if '-beta.' in version else '')
-css='\n'.join((root/'assets/graphite'/n).read_text() for n in ['site.css','responsive.css','report.css','career-hub.css','matchday.css','legacy.css','analytics.css'])
+css='\n'.join((root/'assets/graphite'/n).read_text() for n in ['site.css','responsive.css','report.css','career-hub.css','matchday.css','legacy.css','analytics.css','polish.css'])
 js='\n'.join((root/'assets/graphite'/n).read_text() for n in ['icons.js','session.js','conference.js','league.js','workflows.js','legacy.js','report-engine.js','artwork-catalog.js','report.js','career-hub.js','instant.js','alerts.js','watchcheck.js','livescore.js','analytics.js','matchday.js'])
 js=js.replace('__SF_VERSION__',version).replace('__SF_BADGE__',badge)
 js+='\nstart();'
