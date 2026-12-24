@@ -199,6 +199,8 @@ function mdToggleFab(){navMenu()}
 function mdActions(){
  const mine=myTeam(),mineGame=mine?teamGames(mine).find(g=>typeof scoreEntryAllowed==='function'&&scoreEntryAllowed(g)):null,items=[],to=(name,sub,r,icon)=>routes.has(r)&&items.push({name,sub,icon,fn:()=>go(r)});
  if(mineGame)items.push({name:'Enter final score',sub:`${mineGame.away} at ${mineGame.home}, week ${mineGame.week_number}`,icon:'scores',score:true,fn:()=>beginResult(mineGame.id)});
+ const open=typeof openCoachScores==='function'?openCoachScores():[];
+ if(open.length)items.push({name:'Enter a coach’s score',sub:open.length===1?`${open[0].away} at ${open[0].home}, week ${open[0].week_number}`:`${open.length} open games through week ${week}`,icon:'scores',score:true,fn:()=>pickCoachScore()});
  if(mine&&typeof activeSeason==='function'&&activeSeason()&&typeof openAddGame==='function')items.push({name:'Add a matchup',sub:'Put a game on your schedule',icon:'scores',score:true,fn:()=>openAddGame()});
  to('Analytics','League, coach and head-to-head numbers','analytics','chart');to('The Saturday report','This week’s stories','stories','bell');to('Explore the Foundry','Every league tool in one place','explore','search');to('Teams & coaches','Programs, records and schedules','teams','teams');to('My Career','Every league, every season','mycareer','legacy');
  if(typeof canManage==='function'&&canManage())to('League office','Week, results and invitations','office','standings');
