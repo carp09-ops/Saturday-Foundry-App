@@ -103,7 +103,7 @@ function anHist(rows,w=326,h=170){
  const edges=[[-999,-22,'22+'],[-21,-15,'15–21'],[-14,-8,'8–14'],[-7,-1,'1–7'],[1,7,'1–7'],[8,14,'8–14'],[15,21,'15–21'],[22,999,'22+']],cnt=edges.map(([a,z])=>rows.filter(g=>g.m>=a&&g.m<=z).length),mx=Math.max(1,...cnt),pt=16,pb=34,ph=h-pt-pb,bw=(w-8)/8;
  let b='';
  edges.forEach(([a,,lab],i)=>{const x=4+bw*i+1,bh=ph*cnt[i]/mx,y=pt+ph-bh;
-  if(cnt[i])b+=`<path d="${anBarPath(x,y,bw-2,bh)}" class="${a>0?'win':'loss'}"><title>${a>0?'Won':'Lost'} by ${lab}: ${cnt[i]} ${cnt[i]===1?'game':'games'}</title></path>`;
+  if(cnt[i])b+=`<path d="${anBarPath(x,y,bw-2,bh)}" class="an-bar ${a>0?'win':'loss'}"><title>${a>0?'Won':'Lost'} by ${lab}: ${cnt[i]} ${cnt[i]===1?'game':'games'}</title></path>`;
   b+=anT(x+bw/2-1,y-5,cnt[i],{anchor:'middle',ink:1})+anT(x+bw/2-1,h-20,lab,{anchor:'middle',size:9.5})});
  b+=`<line class="ax" x1="4" x2="${w-4}" y1="${pt+ph}" y2="${pt+ph}"/><line class="ax" x1="${w/2}" x2="${w/2}" y1="${pt-6}" y2="${h-14}" stroke-dasharray="2 3"/>`+anT(w/4,h-4,'Lost by',{anchor:'middle',ink:1})+anT(3*w/4,h-4,'Won by',{anchor:'middle',ink:1});
  return anSvg(w,h,b,'How many games finished at each margin');
@@ -112,7 +112,7 @@ function anDiverge(list,w=326){
  const rh=30,h=rh*list.length+6,pl=58,mid=pl+(w-pl-8)/2,half=(w-pl-8)/2-36,mx=Math.max(.1,...list.map(c=>Math.abs(c.luck)));
  let b=`<line class="ax" x1="${mid}" x2="${mid}" y1="0" y2="${h}"/>`;
  list.forEach((c,i)=>{const y=3+rh*i,bw=Math.max(2,half*Math.abs(c.luck)/mx),pos=c.luck>=0,x=pos?mid:mid-bw;
-  b+=anT(0,y+16,c.name.length>8?c.name.slice(0,7)+'…':c.name,{ink:1,size:12})+`<rect class="${pos?'pos':'neg'}" x="${x.toFixed(1)}" y="${y+4}" width="${bw.toFixed(1)}" height="16" rx="4"><title>${esc(c.name)}: ${c.all.w} wins against ${anF1(c.exp)} expected</title></rect>`+anT(pos?mid+bw+6:mid-bw-6,y+16,anSigned(c.luck),{ink:1,size:11,weight:640,anchor:pos?'start':'end'})});
+  b+=anT(0,y+16,c.name.length>8?c.name.slice(0,7)+'…':c.name,{ink:1,size:12})+`<rect class="an-run ${pos?'pos':'neg'}" x="${x.toFixed(1)}" y="${y+4}" width="${bw.toFixed(1)}" height="16" rx="4"><title>${esc(c.name)}: ${c.all.w} wins against ${anF1(c.exp)} expected</title></rect>`+anT(pos?mid+bw+6:mid-bw-6,y+16,anSigned(c.luck),{ink:1,size:11,weight:640,anchor:pos?'start':'end'})});
  return anSvg(w,h,b,'Wins above or below expectation by coach');
 }
 function anHeat(list){
@@ -125,9 +125,10 @@ function anStacked(c,w=326,h=190){
  const ss=anSeasons(c.rows),per=ss.map(s=>({s,...anAgg(c.rows.filter(g=>anN(g.season_number)===s)),team:c.rows.filter(g=>anN(g.season_number)===s).at(-1)?.team_name})),mx=Math.max(1,...per.map(p=>p.n)),pt=18,pb=40,ph=h-pt-pb,slot=w/per.length,bw=Math.min(34,slot-8),yb=pt+ph;
  let b='';
  per.forEach((p,i)=>{const x=slot*i+(slot-bw)/2,hw=ph*p.w/mx,hl=ph*p.l/mx,gap=p.l&&p.w?2:0,yt=yb-hl-hw;
+  b+='<g class="an-bar">';
   if(p.l)b+=`<rect class="loss" x="${x.toFixed(1)}" y="${(yb-hl).toFixed(1)}" width="${bw}" height="${Math.max(hl,1).toFixed(1)}" rx="2"><title>Season ${p.s}: ${p.l} ${p.l===1?'loss':'losses'}</title></rect>`;
   if(p.w)b+=`<path d="${anBarPath(x,yt,bw,Math.max(hw-gap,1))}" style="fill:${c.color}"><title>Season ${p.s}: ${p.w} ${p.w===1?'win':'wins'}</title></path>`;
-  b+=anT(x+bw/2,yt-5,p.w+'–'+p.l,{anchor:'middle',ink:1,size:per.length>9?9:10.5})+anT(x+bw/2,h-24,'S'+p.s,{anchor:'middle',ink:1})+(per.length<=9?anT(x+bw/2,h-10,anShort(p.team,Math.max(5,Math.floor(slot/5.6))),{anchor:'middle',size:9.5}):'')});
+  b+='</g>'+anT(x+bw/2,yt-5,p.w+'–'+p.l,{anchor:'middle',ink:1,size:per.length>9?9:10.5})+anT(x+bw/2,h-24,'S'+p.s,{anchor:'middle',ink:1})+(per.length<=9?anT(x+bw/2,h-10,anShort(p.team,Math.max(5,Math.floor(slot/5.6))),{anchor:'middle',size:9.5}):'')});
  b+=`<line class="ax" x1="0" x2="${w}" y1="${yb}" y2="${yb}"/>`;
  return anSvg(w,h,b,c.name+' wins and losses by season');
 }
@@ -144,7 +145,7 @@ function anWeekBars(c,games,w=326,h=170){
  const mx=Math.max(1,...games.map(g=>Math.abs(g.m))),pt=18,pb=36,ph=h-pt-pb,slot=w/games.length,bw=Math.min(30,slot-6),tight=games.length>10;
  let b=`<line class="ax" x1="0" x2="${w}" y1="${pt+ph}" y2="${pt+ph}"/>`;
  games.forEach((g,i)=>{const x=slot*i+(slot-bw)/2,bh=Math.max(3,ph*Math.abs(g.m)/mx),y=pt+ph-bh,opp=String(g.opponent_team||'');
-  b+=`<path d="${anBarPath(x,y,bw,bh)}" ${g.m>0?`style="fill:${c.color}"`:'class="loss"'}><title>Week ${esc(g.week_number)} ${esc(opp)}: ${g.pf}–${g.pa}</title></path>`+anT(x+bw/2,y-5,anInt(g.m),{anchor:'middle',ink:1,size:tight?9:10.5})+anT(x+bw/2,h-20,(tight?'':'W')+g.week_number,{anchor:'middle',ink:1})+(tight?'':anT(x+bw/2,h-7,anShort(opp,Math.max(5,Math.floor(slot/5))),{anchor:'middle',size:8.5}))});
+  b+=`<path d="${anBarPath(x,y,bw,bh)}" ${g.m>0?`class="an-bar" style="fill:${c.color}"`:'class="an-bar loss"'}><title>Week ${esc(g.week_number)} ${esc(opp)}: ${g.pf}–${g.pa}</title></path>`+anT(x+bw/2,y-5,anInt(g.m),{anchor:'middle',ink:1,size:tight?9:10.5})+anT(x+bw/2,h-20,(tight?'':'W')+g.week_number,{anchor:'middle',ink:1})+(tight?'':anT(x+bw/2,h-7,anShort(opp,Math.max(5,Math.floor(slot/5))),{anchor:'middle',size:8.5}))});
  return anSvg(w,h,b,c.name+' final margin by week');
 }
 function anBullets(c,M){

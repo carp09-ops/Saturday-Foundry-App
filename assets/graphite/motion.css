@@ -1,0 +1,29 @@
+/* ==========================================================================
+   Tile motion (10.1.82). Glass look only, and only when the device allows motion.
+   Tiles arrive one after another when a screen opens, Analytics bars grow once per
+   visit, and tappable cards spring back when released. motion.js decides when.
+   ========================================================================== */
+@keyframes tileArrive{from{opacity:0;translate:0 14px;scale:.975}}
+@keyframes barRise{from{transform:scaleY(0)}}
+@keyframes barRun{from{transform:scaleX(0)}}
+@media (prefers-reduced-motion:no-preference){
+ html.md{--motion-settle:cubic-bezier(.18,.85,.29,1.14);--motion-spring:cubic-bezier(.3,1.7,.5,1)}
+ html.md .content.motion-in>.motion-host.motion-host{animation:none}
+ html.md .content.motion-in .motion-tile.motion-tile{animation:tileArrive .42s var(--motion-settle) var(--motion-at,0ms) backwards}
+
+ /* Bars keep their final size in the page; only the drawing is scaled. */
+ html.md .an .an-bar{transform-box:fill-box;transform-origin:50% 100%}
+ html.md .an :is(.an-run,.an-track i,.an-tape-mid i){transform-origin:0 50%}
+ html.md .an .an-run{transform-box:fill-box}
+ html.md .an :is(.an-run.neg,.an-tape-mid i:first-child){transform-origin:100% 50%}
+ html.md .motion-wait .an-bar{transform:scaleY(0)}
+ html.md .motion-wait :is(.an-run,.an-track i,.an-tape-mid i){transform:scaleX(0)}
+ html.md .motion-grow .an-bar{animation:barRise .6s var(--motion-settle) var(--motion-at,0ms) backwards}
+ html.md .motion-grow :is(.an-run,.an-track i,.an-tape-mid i){animation:barRun .6s var(--motion-settle) var(--motion-at,0ms) backwards}
+
+ /* Press: quick down, springy release. Only things that open something respond. */
+ html.md :is(.sports-card,.market-card,.story-card,.league-choice,.program-choice,.recent-row,.team-directory-row,.career-trophy,.row,.trophygrid button,.honors-strip button,.chase-row,.reign,.tier-card,.shelf-item,.an-home){transition:transform .36s var(--motion-spring),box-shadow .2s}
+ html.md :is(.sports-card,.market-card,.story-card,.league-choice,.program-choice,.recent-row,.team-directory-row,.career-trophy,.row,.trophygrid button,.honors-strip button,.chase-row,.reign,.tier-card,.shelf-item,.an-home):active{transform:scale(.975);transition-duration:.1s}
+ html.md .story-card .story-copy{transition:transform .36s var(--motion-spring)}
+ html.md .story-card:active .story-copy{transform:translateY(-4px)}
+}
